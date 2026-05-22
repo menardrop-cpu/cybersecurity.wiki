@@ -1,147 +1,119 @@
-# Python Scripting for Security 
+# Python Scripting for Security — Mon wiki personnel
 
-## Avant de commencer: Pourquoi apprendre Python?
+**Module**: Web Security — Python Scripting for Security
+**Formation**: Jedha Cybersecurity Fullstack
 
-Python est le langage numéro un en cybersécurité. Quand tu vois un outil comme Nmap, Metasploit, ou un scanner de vulnérabilités, il y a de bonnes chances qu'une partie de la logique soit écrite en Python. Pourquoi?
+---
 
-Parce que Python est:
-- **Lisible**: Le code ressemble presque à de l'anglais
-- **Polyvalent**: On peut faire du web, du réseau, de l'analyse, de l'automatisation
-- **Rapide à écrire**: En 50 lignes, tu peux construire un scanner de ports
-- **Massif écosystème**: Des milliers de bibliothèques prêtes à l'emploi
+## Pourquoi j'apprends Python en cybersécurité
 
-Ce wiki couvre tout ce dont tu as besoin pour passer de "je ne comprends rien" à "je peux écrire mes propres outils de sécurité".
+Python est le langage de référence en sécurité offensive et défensive. Les outils que j'utilise au quotidien (scanners, exploits, parseurs de logs, automatisation) sont très souvent écrits en Python. Apprendre à scripter me permet de comprendre ces outils de l'intérieur, de les modifier, et d'en créer de nouveaux adaptés à mes besoins.
+
+Ce wiki rassemble tout ce que j'ai appris dans ce module: les bases du langage, la gestion des bibliothèques, l'écriture de scripts professionnels et la création d'applications web avec Flask.
 
 ---
 
 ## Table des matières
 
-1. [Les variables: stocker des données](#1-les-variables-stocker-des-données)
+1. [Les variables](#1-les-variables)
 2. [Les types de données](#2-les-types-de-données)
-3. [Les conditions: prendre des décisions](#3-les-conditions-prendre-des-décisions)
-4. [Les boucles: répéter des actions](#4-les-boucles-répéter-des-actions)
-5. [Les fonctions: organiser son code](#5-les-fonctions-organiser-son-code)
-6. [Les bibliothèques: réutiliser le travail des autres](#6-les-bibliothèques-réutiliser-le-travail-des-autres)
+3. [Les conditions](#3-les-conditions)
+4. [Les boucles](#4-les-boucles)
+5. [Les fonctions](#5-les-fonctions)
+6. [Les bibliothèques et modules](#6-les-bibliothèques-et-modules)
 7. [Écrire un script professionnel](#7-écrire-un-script-professionnel)
 8. [Bibliothèques utiles en détail](#8-bibliothèques-utiles-en-détail)
-9. [Flask: créer une app web](#9-flask-créer-une-app-web)
+9. [Flask: créer une application web](#9-flask-créer-une-application-web)
 10. [Projet pratique: Port Scanner complet](#10-projet-pratique-port-scanner-complet)
 
 ---
 
-# 1. Les variables: stocker des données
+# 1. Les variables
 
-## C'est quoi une variable?
+## Ce que j'ai compris
 
-Imagine que tu as une boîte. Tu écris un label dessus ("prénom"), tu mets quelque chose dedans ("Alice"), et plus tard dans ton code tu utilises juste le label pour récupérer le contenu.
-
-C'est exactement ça une variable: **un nom qui pointe vers une valeur stockée en mémoire**.
+Une variable est une boîte en mémoire avec un label. Je lui donne un nom, je lui assigne une valeur, et je peux réutiliser cette valeur partout dans mon code en citant simplement son nom. En Python, je n'ai pas besoin de déclarer le type à l'avance: Python le détecte tout seul.
 
 ```python
-prenom = "Alice"       # Une boîte labellée "prenom" contient "Alice"
-age = 25               # Une boîte "age" contient le nombre 25
-salaire = 3500.50      # Une boîte "salaire" contient 3500.50
-est_admin = True       # Une boîte "est_admin" contient Vrai (True)
+# Je crée des variables simplement en assignant
+prenom = "Alice"
+age = 25
+salaire = 3500.50
+est_admin = True
 ```
 
-## Comment créer une variable?
+## Comment je les crée et les modifie
 
-En Python, il n'y a pas de mot-clé spécial. Tu écris juste:
-
-```python
-nom_de_la_variable = valeur
-```
-
-Le signe `=` s'appelle **l'opérateur d'assignation**. Il ne veut pas dire "égal à" comme en maths. Il veut dire "met cette valeur dans cette boîte".
+Le signe `=` est l'opérateur d'assignation. Il ne veut pas dire "égal" comme en maths: il veut dire "mets cette valeur dans cette boîte".
 
 ```python
-# Créer une variable
+# Création
 compteur = 0
 
-# La modifier
-compteur = 5             # Maintenant la boîte contient 5
+# Modification
+compteur = 5
 
-# L'incrémenter
-compteur += 3            # Équivalent à: compteur = compteur + 3 → maintenant 8
-
-# L'utiliser
-print(compteur)          # Affiche: 8
+# Incrément (raccourci pratique)
+compteur += 3   # Équivalent à: compteur = compteur + 3
+# compteur vaut maintenant 8
 ```
 
-## Afficher une variable
+## Comment j'affiche les variables
 
-La fonction `print()` affiche quelque chose dans le terminal. Les **f-strings** (f devant les guillemets) te permettent d'insérer des variables dans un texte:
+J'utilise `print()` avec les **f-strings** (le `f` devant les guillemets). C'est la méthode que je préfère: elle est lisible et puissante.
 
 ```python
-username = "DataWizard42"
-age = 28
-score = 4.9
+username = "pierrem"
+port = 8080
+ip = "192.168.1.1"
 
-# Méthode simple
-print(username)          # Affiche: DataWizard42
-
-# Avec f-string (recommandé)
-print(f"Utilisateur: {username}, Age: {age}, Score: {score}")
-# Affiche: Utilisateur: DataWizard42, Age: 28, Score: 4.9
+print(f"Connexion de {username} vers {ip}:{port}")
+# Affiche: Connexion de pierrem vers 192.168.1.1:8080
 ```
 
-Le `{username}` est remplacé par la valeur de la variable au moment de l'exécution. C'est puissant et très lisible.
+## Mes conventions de nommage
 
-## Règles de nommage: comment bien nommer ses variables?
-
-Un mauvais nom de variable rend le code incompréhensible. Voilà les règles:
+J'utilise le **snake_case** (tout en minuscules, mots séparés par `_`). Pour les constantes, j'utilise les MAJUSCULES.
 
 ```python
-# ✓ BON: Noms descriptifs en snake_case (mots séparés par des underscores)
-total_connexions = 42
+# Bon: descriptif et snake_case
 ip_cible = "192.168.1.1"
+nb_tentatives = 3
 temps_de_scan = 3.5
-mot_de_passe_hash = "abc123..."
 
-# ✗ MAUVAIS: Noms cryptiques
-t = 42           # Qu'est-ce que "t"?
-x = "192.168.1.1"
-tc = 3.5
-
-# ✓ BON: Constantes en MAJUSCULES
-TIMEOUT_MAXIMUM = 30
+# Constantes: MAJUSCULES
+TIMEOUT_MAX = 30
 PORT_SSH = 22
-VERSION_SCRIPT = "1.0"
 
-# ✗ MAUVAIS: Mots réservés Python
-class = "Hacking101"   # ERREUR! "class" est un mot réservé Python
+# À éviter: noms cryptiques
+t = 3.5      # Qu'est-ce que t?
+x = "192.168.1.1"
 ```
-
-**Snake_case** signifie: tout en minuscules, mots séparés par `_`. C'est la convention Python (différent de Java qui utilise camelCase).
 
 ---
 
 # 2. Les types de données
 
-## C'est quoi un type?
+## Ce que j'ai compris
 
-Chaque valeur en Python a un **type** qui détermine:
-1. Ce que la valeur représente (texte, nombre, vrai/faux...)
-2. Ce qu'on peut faire avec (additionner des nombres, concaténer du texte...)
-
-Python détecte automatiquement le type. Tu n'as pas besoin de le déclarer.
+Chaque valeur a un **type** qui détermine ce qu'elle représente et ce que je peux faire avec. Python gère les types automatiquement. Je peux vérifier le type avec `type()`.
 
 ```python
-print(type("Alice"))     # <class 'str'>
-print(type(42))          # <class 'int'>
-print(type(3.14))        # <class 'float'>
-print(type(True))        # <class 'bool'>
+print(type("Alice"))   # <class 'str'>
+print(type(42))        # <class 'int'>
+print(type(3.14))      # <class 'float'>
+print(type(True))      # <class 'bool'>
 ```
 
-## Les types essentiels
+---
 
-### String (str): Le texte
+## String (str): le texte
 
-Une **string** est une suite de caractères entre guillemets simples ou doubles.
+Une string est une séquence de caractères. C'est le type que j'utilise pour les IPs, les noms d'utilisateurs, les commandes, les résultats de scan.
 
 ```python
-message = "Connexion établie"
-ip = '192.168.1.1'
+ip = "192.168.1.1"
+message = 'Connexion établie'
 multiline = """
 Ce texte
 s'étale sur
@@ -149,357 +121,335 @@ plusieurs lignes
 """
 ```
 
-**Méthodes utiles sur les strings**:
+### Les méthodes que j'utilise le plus
 
 ```python
-texte = "  Python Rocks!  "
+texte = "  Bonjour Monde!  "
 
-# Nettoyer les espaces
-print(texte.strip())           # "Python Rocks!"
+# Nettoyer les espaces et sauts de ligne (très utile pour lire des fichiers)
+print(texte.strip())              # "Bonjour Monde!"
 
 # Changer la casse
-print(texte.upper())           # "  PYTHON ROCKS!  "
-print(texte.lower())           # "  python rocks!  "
+print(texte.upper())              # "  BONJOUR MONDE!  "
+print(texte.lower())              # "  bonjour monde!  "
 
-# Chercher dans la string
-print("Python" in texte)       # True
-print(texte.find("Rocks"))     # 9 (position du début)
+# Chercher une sous-chaîne
+print("Monde" in texte)           # True
+print(texte.find("Monde"))        # 10 (position)
 
-# Découper
-print(texte.split(" "))        # ['', '', 'Python', 'Rocks!', '', '']
+# Découper (utile pour parser des logs)
+ligne = "alice:x:1000:1000:/home/alice:/bin/bash"
+champs = ligne.split(":")
+print(champs[0])                  # alice
+print(champs[5])                  # /home/alice
 
 # Remplacer
-print(texte.replace("Rocks", "Rules"))  # "  Python Rules!  "
+print(texte.replace("Monde", "Pierre"))  # "  Bonjour Pierre!  "
+
+# Vérifier
+email = "alice@example.com"
+print(email.endswith(".com"))     # True
+print(email.startswith("alice"))  # True
 
 # Longueur
-print(len(texte))              # 17
-
-# Vérifier le contenu
-email = "alice@example.com"
-print(email.endswith(".com"))  # True
-print(email.startswith("alice"))  # True
+print(len(texte))                 # 18
 ```
 
-**Slicing (découper une string)**:
+### Le slicing: couper une string
 
 ```python
 texte = "Hello World"
-# texte[start:end:step]
 
-print(texte[0])        # "H" (premier caractère, index 0)
-print(texte[-1])       # "d" (dernier caractère)
-print(texte[0:5])      # "Hello"
-print(texte[6:])       # "World"
-print(texte[::-1])     # "dlroW olleH" (inversé!)
+print(texte[0])       # "H"    (premier caractère, index 0)
+print(texte[-1])      # "d"    (dernier caractère)
+print(texte[0:5])     # "Hello"
+print(texte[6:])      # "World"
+print(texte[:5])      # "Hello"
+print(texte[::-1])    # "dlroW olleH" (renversé, utile pour des tricks)
 ```
 
 ---
 
-### Integer (int): Les entiers
+## Integer (int): les entiers
 
-Les nombres sans virgule.
+Les nombres entiers, sans virgule. Je les utilise pour les ports, les IDs, les compteurs.
 
 ```python
 port = 8080
-tentatives = 3
-annee = 2025
+nb_tentatives = 3
 
 # Opérations
-print(10 + 3)    # 13  (addition)
-print(10 - 3)    # 7   (soustraction)
-print(10 * 3)    # 30  (multiplication)
-print(10 / 3)    # 3.333... (division → donne un float!)
-print(10 // 3)   # 3   (division entière → résultat int)
-print(10 % 3)    # 1   (modulo → le reste de la division)
-print(10 ** 3)   # 1000 (puissance)
+print(10 + 3)    # 13   addition
+print(10 - 3)    # 7    soustraction
+print(10 * 3)    # 30   multiplication
+print(10 / 3)    # 3.333... (donne un float!)
+print(10 // 3)   # 3    division entière (résultat arrondi)
+print(10 % 3)    # 1    modulo (reste de la division)
+print(10 ** 3)   # 1000 puissance
 ```
 
-Le **modulo** `%` est très utile. Si `x % 2 == 0`, alors x est pair. Si `x % 2 == 1`, il est impair.
+Le **modulo** `%` est très pratique. `x % 2 == 0` veut dire que x est pair.
 
 ---
 
-### Float (float): Les nombres décimaux
+## Float (float): les décimaux
+
+Les nombres avec virgule. Je les utilise pour les timeouts, les scores, les métriques.
 
 ```python
-pi = 3.14159
-taux = 0.95
+timeout = 0.5
+score = 4.9
 
 # Arrondir
-print(round(pi, 2))    # 3.14
+print(round(3.14159, 2))    # 3.14
 
-# Attention aux imprécisions!
-print(0.1 + 0.2)       # 0.30000000000000004 (!)
-print(round(0.1 + 0.2, 2))  # 0.3 (solution)
+# Piège à connaître
+print(0.1 + 0.2)            # 0.30000000000000004 (!)
+print(round(0.1 + 0.2, 2))  # 0.3 (la solution)
 ```
 
 ---
 
-### Boolean (bool): Vrai ou Faux
+## Boolean (bool): vrai ou faux
 
-Seulement deux valeurs possibles: `True` ou `False`.
+Seulement deux valeurs possibles: `True` ou `False`. Le résultat de toute comparaison est un boolean.
 
 ```python
 est_connecte = True
 est_admin = False
 
-# Opérations logiques
+# Opérateurs logiques
 print(True and True)    # True
 print(True and False)   # False
 print(True or False)    # True
 print(not True)         # False
 
-# Comparaisons → retournent des booleans
-print(5 > 3)            # True
-print(5 == 5)           # True
-print(5 != 3)           # True
+# Toute comparaison donne un boolean
+print(5 > 3)    # True
+print(5 == 3)   # False
+print(5 != 3)   # True
 ```
 
 ---
 
-### List: La liste ordonnée
+## List: la liste ordonnée
 
-Une liste est une **collection ordonnée** d'éléments. Elle peut contenir des éléments de types différents. On la crée avec des crochets `[]`.
+Une liste est une collection ordonnée d'éléments, modifiable. Je l'utilise pour stocker des listes de ports, d'IPs, de résultats de scan.
 
 ```python
 ports_ouverts = [22, 80, 443, 8080]
-noms = ["Alice", "Bob", "Charlie"]
-mixte = [1, "hello", True, 3.14]  # Types différents: OK!
+ips = ["192.168.1.1", "192.168.1.2", "10.0.0.1"]
 ```
 
-**Accéder aux éléments**:
+### Accéder aux éléments
 
 ```python
 ports = [22, 80, 443, 8080]
 
-print(ports[0])     # 22  (premier élément, index 0)
-print(ports[1])     # 80
-print(ports[-1])    # 8080 (dernier élément)
+print(ports[0])     # 22    (index commence à 0)
+print(ports[-1])    # 8080  (dernier élément)
 print(ports[1:3])   # [80, 443] (slicing)
 ```
 
-**Modifier une liste**:
+### Modifier une liste
 
 ```python
 ports = [22, 80, 443]
 
-ports.append(8080)           # Ajouter à la fin → [22, 80, 443, 8080]
-ports.insert(1, 21)          # Insérer à l'index 1 → [22, 21, 80, 443, 8080]
-ports.remove(21)             # Supprimer la valeur → [22, 80, 443, 8080]
-ports.pop()                  # Supprimer le dernier → [22, 80, 443]
-ports.pop(0)                 # Supprimer à l'index 0 → [80, 443]
+ports.append(8080)        # Ajouter à la fin → [22, 80, 443, 8080]
+ports.insert(1, 21)       # Insérer à l'index 1 → [22, 21, 80, 443, 8080]
+ports.remove(21)          # Supprimer par valeur → [22, 80, 443, 8080]
+ports.pop()               # Supprimer le dernier → [22, 80, 443]
+ports.pop(0)              # Supprimer à l'index 0 → [80, 443]
 
-print(len(ports))            # 2 (taille de la liste)
-print(443 in ports)          # True (est-ce que 443 est dans la liste?)
-print(ports.index(443))      # 1 (position de 443)
-
-ports.sort()                 # Trier → [80, 443]
-ports.sort(reverse=True)     # Trier décroissant → [443, 80]
+print(len(ports))         # 2
+print(443 in ports)       # True
+ports.sort()              # Trier → [80, 443]
+ports.sort(reverse=True)  # Décroissant → [443, 80]
 ```
 
 ---
 
-### Dictionary (dict): Les paires clé-valeur
+## Dictionary (dict): les paires clé-valeur
 
-Un dictionnaire associe des **clés** à des **valeurs**. C'est comme un annuaire: tu cherches un nom (clé) et tu trouves un numéro (valeur). On le crée avec des accolades `{}`.
+Un dictionnaire associe des clés à des valeurs. C'est le type que j'utilise le plus pour structurer des données (résultats de scan, infos sur un hôte, configuration).
 
 ```python
-utilisateur = {
-    "nom": "Alice",
-    "age": 25,
-    "email": "alice@example.com",
-    "est_admin": True
+hote = {
+    "ip": "192.168.1.1",
+    "os": "Linux",
+    "ports_ouverts": [22, 80, 443],
+    "est_vulnérable": True
 }
 ```
 
-**Accéder aux valeurs**:
+### Accéder aux valeurs
 
 ```python
-# Méthode directe (erreur si clé n'existe pas)
-print(utilisateur["nom"])        # Alice
+# Accès direct (plante si la clé n'existe pas)
+print(hote["ip"])                          # 192.168.1.1
 
-# Méthode safe (retourne None ou défaut si clé absente)
-print(utilisateur.get("email"))                    # alice@example.com
-print(utilisateur.get("telephone", "Non renseigné"))  # Non renseigné
+# Accès sécurisé avec get() (retourne None ou un défaut)
+print(hote.get("version_os"))              # None
+print(hote.get("version_os", "Inconnu"))   # Inconnu
 ```
 
-**Modifier un dictionnaire**:
+### Modifier un dictionnaire
 
 ```python
 # Ajouter ou modifier
-utilisateur["telephone"] = "0612345678"
-utilisateur["age"] = 26
+hote["hostname"] = "webserver01"
+hote["os"] = "Ubuntu 22.04"
 
 # Supprimer
-del utilisateur["telephone"]
+del hote["hostname"]
 
-# Vérifier si clé existe
-print("email" in utilisateur)    # True
+# Vérifier si une clé existe
+print("ip" in hote)    # True
 
 # Itérer
-for cle in utilisateur:
-    print(f"{cle}: {utilisateur[cle]}")
-
-# Ou plus proprement
-for cle, valeur in utilisateur.items():
+for cle, valeur in hote.items():
     print(f"{cle}: {valeur}")
 ```
 
-**Dictionnaires imbriqués** (très courant en cybersécurité):
+### Dictionnaires imbriqués
+
+C'est la structure que j'utilise pour modéliser des résultats de scan complets:
 
 ```python
 scan_result = {
     "target": "192.168.1.1",
+    "scan_time": 3.5,
     "ports": {
-        22: {"service": "SSH", "state": "open"},
-        80: {"service": "HTTP", "state": "open"},
-        443: {"service": "HTTPS", "state": "closed"}
-    },
-    "os": "Linux",
-    "scan_time": 3.5
+        22:  {"service": "SSH",   "state": "open",   "version": "OpenSSH 8.2"},
+        80:  {"service": "HTTP",  "state": "open",   "version": "Nginx 1.20"},
+        443: {"service": "HTTPS", "state": "closed", "version": ""}
+    }
 }
 
-# Accéder à des données imbriquées
-print(scan_result["ports"][22]["service"])  # SSH
-print(scan_result["target"])                # 192.168.1.1
+# Accéder aux données imbriquées
+print(scan_result["ports"][22]["service"])   # SSH
+print(scan_result["target"])                 # 192.168.1.1
 ```
 
 ---
 
-### Tuple: La liste immuable
+## Tuple: la liste immuable
 
-Un tuple est comme une liste mais **on ne peut pas le modifier** après création. On le crée avec des parenthèses `()`.
+Un tuple est comme une liste, mais on ne peut pas le modifier après création. J'utilise les tuples pour les valeurs qui ne doivent pas changer.
 
 ```python
-# Utile pour des valeurs qui ne changent pas
 CREDENTIALS = ("admin", "password123")
 RESOLUTION = (1920, 1080)
-
-# Accès identique à une liste
-print(CREDENTIALS[0])    # admin
-print(RESOLUTION[1])     # 1080
 
 # Tuple unpacking: assigner plusieurs variables en une ligne
 username, password = CREDENTIALS
 width, height = RESOLUTION
 
-print(username)    # admin
-print(width)       # 1920
+print(username)   # admin
+print(width)      # 1920
 ```
 
 ---
 
-### Set: L'ensemble (valeurs uniques)
+## Set: l'ensemble sans doublons
 
-Un set ne contient **pas de doublons**. Pratique pour déduplication. On le crée avec des accolades `{}` (comme dict, mais sans clés).
+Un set stocke des valeurs **uniques**. Parfait pour dédupliquer des IPs ou des résultats.
 
 ```python
-ips_visitees = {"192.168.1.1", "192.168.1.2", "192.168.1.1"}
-print(ips_visitees)    # {'192.168.1.1', '192.168.1.2'} (doublon supprimé!)
+ips_vues = {"192.168.1.1", "192.168.1.2", "192.168.1.1"}
+print(ips_vues)    # {'192.168.1.1', '192.168.1.2'} (doublon supprimé)
 
-# Ajouter
-ips_visitees.add("10.0.0.1")
+ips_vues.add("10.0.0.1")
 
-# Opérations sur ensembles
-set_a = {1, 2, 3, 4}
-set_b = {3, 4, 5, 6}
+# Opérations ensemblistes
+reseau_a = {"192.168.1.1", "192.168.1.2", "10.0.0.1"}
+reseau_b = {"192.168.1.2", "10.0.0.1", "172.16.0.1"}
 
-print(set_a & set_b)   # {3, 4}     Intersection (éléments communs)
-print(set_a | set_b)   # {1,2,3,4,5,6} Union (tous les éléments)
-print(set_a - set_b)   # {1, 2}     Différence (dans A mais pas B)
+print(reseau_a & reseau_b)    # Intersection: {'192.168.1.2', '10.0.0.1'}
+print(reseau_a | reseau_b)    # Union: tous les hôtes
+print(reseau_a - reseau_b)    # Différence: {'192.168.1.1'}
 ```
 
 ---
 
-### None: L'absence de valeur
+## None: l'absence de valeur
 
-`None` représente "rien", "pas de valeur", "vide". Ce n'est pas `0`, ni `""`, ni `False`.
+`None` représente "rien". Ce n'est pas `0`, ni `""`, ni `False`.
 
 ```python
 resultat = None
 
-if resultat is None:     # Toujours utiliser "is None" et pas "== None"
+# Toujours comparer avec "is", pas "=="
+if resultat is None:
     print("Pas encore de résultat")
 ```
 
 ---
 
-### Convertir entre types
+## Conversion entre types
 
 ```python
-# String → Integer
-age_str = "25"
-age_int = int(age_str)       # 25 (integer)
+# String → Integer (utile pour parser des arguments CLI)
+port_str = "8080"
+port_int = int(port_str)       # 8080
 
 # Integer → String
-port = 8080
-port_str = str(port)         # "8080" (string)
+port = 443
+port_str = str(port)           # "443"
 
 # String → Float
 score_str = "4.9"
-score_float = float(score_str)  # 4.9
+score_float = float(score_str) # 4.9
 
-# Integer → Boolean
-print(bool(0))     # False (0 = False)
-print(bool(1))     # True (tout nombre non-nul = True)
-print(bool(""))    # False (string vide = False)
-print(bool("hi"))  # True (string non-vide = True)
+# Valeurs truthy/falsy: ce qui est considéré comme False
+print(bool(0))      # False
+print(bool(""))     # False (string vide)
+print(bool([]))     # False (liste vide)
+print(bool(None))   # False
+# Tout le reste est True
 ```
 
 ---
 
-# 3. Les conditions: prendre des décisions
+# 3. Les conditions
 
-## C'est quoi une condition?
+## Ce que j'ai compris
 
-Une condition permet à ton programme de **prendre des décisions** selon la situation. "Si l'utilisateur est admin, affiche le panneau admin. Sinon, redirige vers la page d'accueil."
-
-```
-Si [condition] → Vrai:
-    Exécute ce bloc
-Sinon Si [autre condition] → Vrai:
-    Exécute ce bloc
-Sinon:
-    Exécute ce bloc
-```
+Les conditions permettent à mon programme de prendre des décisions. Je teste une expression: si elle est vraie, j'exécute un bloc de code; sinon j'en exécute un autre. **L'indentation est obligatoire** en Python pour délimiter les blocs.
 
 ## Structure if/elif/else
-
-**Important**: Python utilise **l'indentation** (espaces au début de ligne) pour délimiter les blocs. Pas de `{` ou `}` comme en Java/C. Si tu oublies l'indentation, tu auras une erreur.
 
 ```python
 niveau_acces = 3
 
 if niveau_acces == 1:
-    print("Accès lecture seule")
+    print("Lecture seule")
 elif niveau_acces == 2:
-    print("Accès lecture/écriture")
+    print("Lecture et écriture")
 elif niveau_acces == 3:
-    print("Accès administrateur")
+    print("Administrateur")
 else:
-    print("Niveau d'accès inconnu")
+    print("Niveau inconnu")
 
-# Affiche: Accès administrateur
+# Un seul bloc s'exécute: Python s'arrête dès qu'une condition est vraie
 ```
-
-**Règle**: Un seul bloc s'exécute. Python vérifie les conditions de haut en bas et s'arrête dès qu'une est vraie.
 
 ## Les opérateurs de comparaison
 
 ```python
 x = 10
-y = 5
 
-print(x > y)     # True   (x supérieur à y)
-print(x >= 10)   # True   (supérieur ou égal)
-print(x < y)     # False  (inférieur)
-print(x <= 9)    # False  (inférieur ou égal)
-print(x == 10)   # True   (égal, attention: deux signes ==)
-print(x != y)    # True   (différent)
-print(x is y)    # False  (identité: même objet en mémoire)
-print(5 in [1, 5, 10])  # True  (appartenance)
+print(x > 5)      # True   supérieur
+print(x >= 10)    # True   supérieur ou égal
+print(x < 5)      # False  inférieur
+print(x == 10)    # True   égal (deux signes ==, pas un seul!)
+print(x != 5)     # True   différent
+print(x is x)     # True   même objet en mémoire
+print(5 in [1, 5, 10])   # True   appartenance
 ```
 
-**Attention**: `=` c'est l'assignation. `==` c'est la comparaison. Confusion fréquente!
+**Attention**: `=` c'est l'assignation. `==` c'est la comparaison. C'est une erreur que je fais encore parfois.
 
 ## Les opérateurs logiques
 
@@ -507,112 +457,71 @@ print(5 in [1, 5, 10])  # True  (appartenance)
 age = 25
 est_admin = True
 
-# AND: les deux conditions doivent être vraies
+# AND: les DEUX conditions doivent être vraies
 if age >= 18 and est_admin:
     print("Accès autorisé")
 
-# OR: au moins une condition doit être vraie
-if age < 18 or age > 65:
-    print("Tarif spécial")
+# OR: AU MOINS UNE condition doit être vraie
+if age < 18 or est_admin:
+    print("Accès possible")
 
 # NOT: inverse la condition
 if not est_admin:
     print("Accès refusé")
-
-# Combinaisons complexes
-tentatives = 3
-ip_bloquee = False
-
-if tentatives >= 3 and not ip_bloquee:
-    print("Bloquer l'IP")
 ```
 
-## Valeurs Truthy et Falsy
+## Les valeurs truthy et falsy
 
-En Python, certaines valeurs sont considérées comme `False` même si elles ne sont pas littéralement `False`:
-
-```python
-# FALSY (considérés comme False)
-print(bool(0))          # False
-print(bool(0.0))        # False
-print(bool(""))         # False (string vide)
-print(bool([])))        # False (liste vide)
-print(bool({}))         # False (dict vide)
-print(bool(None))       # False
-
-# TRUTHY (considérés comme True)
-print(bool(1))          # True
-print(bool(-1))         # True (tout nombre non-nul)
-print(bool("hello"))    # True
-print(bool([1, 2]))     # True (liste non-vide)
-```
-
-**Utilisation pratique**:
+En Python, certaines valeurs sont considérées comme `False` sans être littéralement `False`:
 
 ```python
+# Ces valeurs sont FALSY (considérées False dans un if)
+if not 0:        print("0 est falsy")
+if not "":       print("string vide est falsy")
+if not []:       print("liste vide est falsy")
+if not {}:       print("dict vide est falsy")
+if not None:     print("None est falsy")
+
+# Application pratique
 ports_ouverts = []
 
-if ports_ouverts:       # True si la liste n'est pas vide
-    print("Ports ouverts trouvés!")
+if ports_ouverts:
+    print("Des ports ouverts ont été trouvés")
 else:
-    print("Aucun port ouvert")  # S'exécute car liste vide = False
-```
-
-## Conditions imbriquées
-
-```python
-ip = "192.168.1.1"
-port = 22
-authentifie = False
-
-if ip.startswith("192.168"):
-    if port == 22:
-        if authentifie:
-            print("Connexion SSH autorisée")
-        else:
-            print("Authentification requise")
-    else:
-        print("Port non autorisé sur ce réseau")
-else:
-    print("IP externe, connexion refusée")
+    print("Aucun port ouvert")   # S'exécute car liste vide = False
 ```
 
 ---
 
-# 4. Les boucles: répéter des actions
+# 4. Les boucles
 
-## C'est quoi une boucle?
+## Ce que j'ai compris
 
-Au lieu d'écrire 1000 fois la même instruction, une boucle te permet de **répéter un bloc de code** automatiquement.
+Les boucles me permettent de répéter un bloc de code sans le réécrire. En cybersécurité, c'est fondamental: scanner 65535 ports, parcourir une liste d'IPs, lire un fichier ligne par ligne.
 
-## Boucle for: itérer sur une séquence
+## Boucle for: parcourir une séquence
 
-`for` parcourt chaque élément d'une liste, string, ou tout itérable:
+`for` parcourt chaque élément d'un itérable (liste, string, dict, range...).
 
 ```python
-# Itérer sur une liste
+# Parcourir une liste
 ports = [22, 80, 443, 8080]
-
 for port in ports:
-    print(f"Scan du port {port}...")
+    print(f"Scan du port {port}")
 
-# Itérer sur une string
-for lettre in "Hello":
-    print(lettre)    # H, e, l, l, o (un par ligne)
+# Parcourir une string caractère par caractère
+for char in "Hello":
+    print(char)   # H, e, l, l, o
 
-# Itérer sur un dictionnaire
-utilisateur = {"nom": "Alice", "age": 25, "role": "admin"}
-
-for cle in utilisateur:
-    print(cle)                  # nom, age, role
-
-for cle, valeur in utilisateur.items():
-    print(f"{cle}: {valeur}")   # nom: Alice, age: 25, role: admin
+# Parcourir un dictionnaire
+hote = {"ip": "192.168.1.1", "os": "Linux", "open_ports": 3}
+for cle, valeur in hote.items():
+    print(f"{cle}: {valeur}")
 ```
 
 ## La fonction range()
 
-`range()` génère une séquence de nombres. Parfait pour répéter X fois:
+`range()` génère une séquence de nombres. Je l'utilise pour les boucles comptées.
 
 ```python
 # range(stop): de 0 à stop-1
@@ -624,86 +533,70 @@ for i in range(1, 6):
     print(i)    # 1, 2, 3, 4, 5
 
 # range(start, stop, step): avec un pas
-for i in range(0, 100, 10):
-    print(i)    # 0, 10, 20, 30, ..., 90
+for port in range(1, 1025):    # Scanner les 1024 premiers ports
+    pass
 
 # Compter à rebours
 for i in range(10, 0, -1):
     print(i)    # 10, 9, 8, ..., 1
-
-# Scanner les ports de 1 à 1024
-for port in range(1, 1025):
-    # scan_port(port)
-    pass
 ```
 
 ## Boucle while: répéter tant qu'une condition est vraie
 
-`while` répète tant que la condition est `True`. Plus flexible que `for`, mais plus risqué (risque de boucle infinie!):
+`while` est plus flexible que `for`, mais plus risqué: si j'oublie de modifier la condition, j'ai une boucle infinie.
 
 ```python
-# Exemple simple
-compteur = 0
-
-while compteur < 5:
-    print(f"Tentative {compteur + 1}")
-    compteur += 1    # IMPORTANT: ne pas oublier ceci!
-
-# Affiche: Tentative 1, Tentative 2, Tentative 3, Tentative 4, Tentative 5
-
-# Simulation de tentatives de connexion
 tentatives = 0
-MAX_TENTATIVES = 3
+MAX = 3
 
-while tentatives < MAX_TENTATIVES:
-    mot_de_passe = input("Entrez votre mot de passe: ")
+while tentatives < MAX:
+    mot_de_passe = input("Mot de passe: ")
     
-    if mot_de_passe == "secret123":
+    if mot_de_passe == "secret":
         print("Connexion réussie!")
-        break    # Sortir de la boucle immédiatement
-    else:
-        tentatives += 1
-        print(f"Mauvais mot de passe. {MAX_TENTATIVES - tentatives} essais restants.")
+        break    # Sortir immédiatement de la boucle
+    
+    tentatives += 1    # IMPORTANT: ne pas oublier ceci!
+    restants = MAX - tentatives
+    print(f"Mauvais mot de passe. {restants} essai(s) restant(s).")
 
-if tentatives == MAX_TENTATIVES:
+if tentatives == MAX:
     print("Compte bloqué!")
 ```
 
-## break et continue: contrôler le flux
+## break et continue
 
 ```python
 # break: sortir immédiatement de la boucle
-for port in range(1, 100):
-    if port == 50:
-        print("Port 50 trouvé, arrêt du scan!")
-        break    # On sort de la boucle dès que port == 50
-    print(f"Scanning port {port}")
+for port in range(1, 1025):
+    if port == 443:
+        print(f"Port {port} trouvé, arrêt.")
+        break
 
-# continue: passer à l'itération suivante sans exécuter le reste
+# continue: passer à l'itération suivante
 for port in range(1, 20):
-    if port % 2 == 0:    # Si port est pair
-        continue         # Sauter les ports pairs
+    if port % 2 == 0:
+        continue    # Ignorer les ports pairs
     print(f"Port impair: {port}")
-# Affiche: 1, 3, 5, 7, 9, 11, 13, 15, 17, 19
 ```
 
-## Les comprehensions: listes en une ligne
+## Les comprehensions: créer des listes en une ligne
 
-C'est une syntaxe Python très puissante et élégante pour créer des listes, dicts ou sets.
-
-**Syntaxe**: `[expression for element in iterable if condition]`
+C'est une syntaxe Python très pythonique. Au lieu d'une boucle + append, je crée la liste directement.
 
 ```python
-# Liste classique (longue)
+# Syntaxe: [expression for element in iterable if condition]
+
+# Liste classique (plusieurs lignes)
 carres = []
 for x in range(10):
     carres.append(x ** 2)
+
+# Même chose en une ligne
+carres = [x ** 2 for x in range(10)]
 # [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
 
-# Même chose en une ligne avec comprehension
-carres = [x ** 2 for x in range(10)]
-
-# Avec condition: seulement les carrés des nombres pairs
+# Avec filtre: seulement les carrés des nombres pairs
 carres_pairs = [x ** 2 for x in range(10) if x % 2 == 0]
 # [0, 4, 16, 36, 64]
 
@@ -711,251 +604,172 @@ carres_pairs = [x ** 2 for x in range(10) if x % 2 == 0]
 codes_ascii = {char: ord(char) for char in "abcde"}
 # {'a': 97, 'b': 98, 'c': 99, 'd': 100, 'e': 101}
 
-# Set comprehension: longueurs uniques des mots
-mots = ["chat", "chien", "oiseau", "rat"]
-longueurs_uniques = {len(mot) for mot in mots}
-# {3, 4, 6} (len("chat")=4, len("chien")=5, etc., sans doublons)
+# Set comprehension: longueurs uniques
+mots = ["chat", "chien", "rat", "oiseau"]
+longueurs = {len(mot) for mot in mots}
+# {3, 4, 6}
 
-# Application cybersécurité
-ports = range(1, 100)
-ports_pairs = [p for p in ports if p % 2 == 0]
-# Tous les ports pairs de 1 à 99
+# Application cybersécurité: filtrer les ports à risque
+ports_scan = [21, 22, 23, 80, 443, 3389]
+ports_risques = [p for p in ports_scan if p in [21, 23, 3389]]
+# [21, 23, 3389]
 ```
 
 ---
 
-# 5. Les fonctions: organiser son code
+# 5. Les fonctions
 
-## C'est quoi une fonction?
+## Ce que j'ai compris
 
-Une fonction est un **bloc de code réutilisable** qui effectue une tâche spécifique. Au lieu de réécrire le même code 10 fois, tu l'écris une fois dans une fonction et tu l'appelles quand tu en as besoin.
-
-```
-Définir une fonction = créer la recette
-Appeler une fonction = cuisiner avec la recette
-```
+Une fonction est un bloc de code réutilisable qui effectue une tâche spécifique. Au lieu de réécrire la même logique plusieurs fois, je l'écris une seule fois dans une fonction et je l'appelle quand j'en ai besoin. C'est aussi ce qui me permet de rendre mon code lisible et maintenable.
 
 ## Définir et appeler une fonction
 
 ```python
-# Définition (la "recette")
+# Définition (le mot-clé def, nom, parenthèses, deux-points)
 def dire_bonjour():
     print("Bonjour!")
 
-# Appel (on "cuisine")
-dire_bonjour()    # Affiche: Bonjour!
+# Appel
+dire_bonjour()    # Bonjour!
 dire_bonjour()    # On peut appeler autant de fois qu'on veut
 ```
 
-Le mot-clé `def` lance la définition. Tout le code indenté en dessous fait partie de la fonction.
-
 ## Paramètres et arguments
 
-Les **paramètres** sont les "ingrédients" que la fonction attend. Les **arguments** sont les valeurs concrètes qu'on lui donne:
-
 ```python
-# 'nom' est un paramètre
-def dire_bonjour(nom):
+# 'nom' est un paramètre (variable de la définition)
+def saluer(nom):
     print(f"Bonjour {nom}!")
 
-# "Alice" est un argument
-dire_bonjour("Alice")      # Bonjour Alice!
-dire_bonjour("Bob")        # Bonjour Bob!
+# "Alice" est un argument (valeur concrète passée à l'appel)
+saluer("Alice")   # Bonjour Alice!
+saluer("Bob")     # Bonjour Bob!
 
 # Plusieurs paramètres
-def afficher_info(ip, port, service):
+def afficher_port_ouvert(ip, port, service):
     print(f"Port ouvert: {ip}:{port} ({service})")
 
-afficher_info("192.168.1.1", 22, "SSH")
+afficher_port_ouvert("192.168.1.1", 22, "SSH")
 # Port ouvert: 192.168.1.1:22 (SSH)
 ```
 
 ## Valeurs par défaut
 
-Tu peux donner une valeur par défaut à un paramètre. Si l'appelant ne fournit pas de valeur, le défaut est utilisé:
-
 ```python
 def se_connecter(hote, port=22, timeout=5):
     print(f"Connexion à {hote}:{port} (timeout: {timeout}s)")
 
-# Utiliser les défauts
+# Sans override: utilise les défauts
 se_connecter("192.168.1.1")
 # Connexion à 192.168.1.1:22 (timeout: 5s)
 
-# Override d'un paramètre
+# Avec override partiel
 se_connecter("192.168.1.1", port=80)
 # Connexion à 192.168.1.1:80 (timeout: 5s)
 
-# Override de tout
+# Avec override total
 se_connecter("192.168.1.1", port=443, timeout=10)
 # Connexion à 192.168.1.1:443 (timeout: 10s)
 ```
 
-## Valeur de retour
-
-Une fonction peut **retourner** un résultat avec `return`:
-
-```python
-def calculer_aire(largeur, hauteur):
-    aire = largeur * hauteur
-    return aire    # Renvoyer le résultat
-
-# Capturer le résultat
-resultat = calculer_aire(10, 5)
-print(resultat)    # 50
-
-# Retourner plusieurs valeurs (via tuple)
-def analyser_texte(texte):
-    nb_mots = len(texte.split())
-    nb_chars = len(texte)
-    nb_phrases = texte.count('.')
-    return nb_mots, nb_chars, nb_phrases
-
-mots, chars, phrases = analyser_texte("Hello world. Goodbye world.")
-print(f"Mots: {mots}, Chars: {chars}, Phrases: {phrases}")
-# Mots: 4, Chars: 27, Phrases: 2
-```
-
-Si une fonction n'a pas de `return`, elle retourne `None` implicitement.
-
-## Docstrings: documenter ses fonctions
-
-Un **docstring** est une description de la fonction entre triples guillemets `"""`. C'est une excellente pratique:
+## La valeur de retour (return)
 
 ```python
 def scanner_port(hote, port, timeout=1):
-    """
-    Vérifie si un port est ouvert sur un hôte donné.
-    
-    Args:
-        hote (str): L'adresse IP ou hostname cible
-        port (int): Le numéro de port à tester
-        timeout (float): Délai d'attente en secondes (défaut: 1)
-    
-    Returns:
-        bool: True si le port est ouvert, False sinon
-    
-    Example:
-        >>> scanner_port("192.168.1.1", 22)
-        True
-    """
-    # Code ici...
-    pass
+    """Retourne True si le port est ouvert."""
+    import socket
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.settimeout(timeout)
+    result = sock.connect_ex((hote, port))
+    sock.close()
+    return result == 0    # Retourne True ou False
+
+# Capturer le résultat
+est_ouvert = scanner_port("127.0.0.1", 22)
+if est_ouvert:
+    print("Port 22 ouvert!")
+
+# Retourner plusieurs valeurs (via tuple)
+def analyser_ip(ip):
+    octets = ip.split(".")
+    est_privee = ip.startswith(("10.", "192.168.", "172."))
+    return len(octets) == 4, est_privee
+
+est_valide, est_privee = analyser_ip("192.168.1.1")
+print(f"Valide: {est_valide}, Privée: {est_privee}")
+# Valide: True, Privée: True
 ```
 
-## Fonctions imbriquées et portée des variables
-
-```python
-compteur_global = 0    # Variable globale
-
-def incrementer():
-    global compteur_global    # Déclarer qu'on utilise la variable globale
-    compteur_global += 1
-
-incrementer()
-incrementer()
-print(compteur_global)    # 2
-
-# Variables locales: existent seulement dans la fonction
-def calculer():
-    resultat_local = 42    # Variable locale
-    return resultat_local
-
-print(resultat_local)    # ERREUR! 'resultat_local' n'existe pas en dehors
-```
-
-## Exemple complet: fonction de validation de mot de passe
+## Les docstrings: documenter ses fonctions
 
 ```python
 def valider_mot_de_passe(mot_de_passe):
     """
-    Valide la robustesse d'un mot de passe.
-    
+    Vérifie la robustesse d'un mot de passe.
+
+    Args:
+        mot_de_passe (str): Le mot de passe à valider.
+
     Returns:
-        tuple: (bool, list) - (est_valide, liste des erreurs)
+        tuple: (bool, list) — (est_valide, liste des erreurs)
+
+    Example:
+        >>> valide, erreurs = valider_mot_de_passe("MonMdp123!")
+        >>> print(valide)
+        True
     """
     erreurs = []
-    
+
     if len(mot_de_passe) < 12:
         erreurs.append("Minimum 12 caractères requis")
-    
+
     if not any(c.isupper() for c in mot_de_passe):
         erreurs.append("Au moins une majuscule requise")
-    
-    if not any(c.islower() for c in mot_de_passe):
-        erreurs.append("Au moins une minuscule requise")
-    
+
     if not any(c.isdigit() for c in mot_de_passe):
         erreurs.append("Au moins un chiffre requis")
-    
-    caracteres_speciaux = "!@#$%^&*()_+-=[]{}|;:,.<>?"
-    if not any(c in caracteres_speciaux for c in mot_de_passe):
+
+    speciaux = "!@#$%^&*()_+-=[]{}|;:,.<>?"
+    if not any(c in speciaux for c in mot_de_passe):
         erreurs.append("Au moins un caractère spécial requis")
-    
-    est_valide = len(erreurs) == 0
-    return est_valide, erreurs
+
+    return len(erreurs) == 0, erreurs
 
 
-# Utilisation
 valide, erreurs = valider_mot_de_passe("hello")
 if not valide:
-    print("Mot de passe trop faible:")
-    for erreur in erreurs:
-        print(f"  - {erreur}")
-
-valide, erreurs = valider_mot_de_passe("MonMotDePasse123!")
-print(f"Mot de passe valide: {valide}")    # True
+    for e in erreurs:
+        print(f"  - {e}")
 ```
 
 ---
 
-# 6. Les bibliothèques: réutiliser le travail des autres
+# 6. Les bibliothèques et modules
 
-## C'est quoi une bibliothèque?
+## Ce que j'ai compris
 
-Imagine que tu dois construire une maison. Tu ne vas pas forger tes propres clous et créer ton propre béton. Tu achètes les matériaux déjà fabriqués.
+Une bibliothèque est du code déjà écrit par d'autres développeurs que je peux importer et utiliser dans mes scripts. Il y en a deux catégories:
 
-Une **bibliothèque** (ou module/package) c'est pareil: du code déjà écrit par d'autres développeurs que tu peux importer et utiliser dans tes scripts. Il en existe des milliers sur PyPI (Python Package Index).
+- **Standard Library**: Incluse avec Python, rien à installer
+- **Bibliothèques externes**: À installer avec `pip` depuis PyPI
 
-## Bibliothèques Standard vs Externes
-
-**Standard Library**: Incluse avec Python, pas besoin d'installer. Plus de 200 modules:
-- `os`: Interactions avec le système d'exploitation
-- `sys`: Variables et fonctions de l'interpréteur Python
-- `socket`: Programmation réseau bas niveau
-- `argparse`: Gestion des arguments en ligne de commande
-- `logging`: Journalisation des événements
-- `json`: Lecture/écriture JSON
-- `re`: Expressions régulières
-- `datetime`: Dates et heures
-- `hashlib`: Hachage (MD5, SHA256...)
-
-**Bibliothèques externes**: À installer avec `pip`:
-- `requests`: Requêtes HTTP simplifiées
-- `rich`: Output terminal coloré et formaté
-- `flask`: Framework web
-- `scapy`: Manipulation de paquets réseau
-- `paramiko`: SSH en Python
-
-## Installer une bibliothèque (pip)
+## Installer avec pip
 
 ```bash
-# Installer une bibliothèque
+# Installer
 pip install requests
 
-# Installer une version spécifique
+# Version spécifique
 pip install requests==2.28.1
 
-# Installer plusieurs bibliothèques d'un coup
-pip install requests rich flask
-
-# Lister les bibliothèques installées
+# Lister ce qui est installé
 pip list
 
 # Désinstaller
 pip uninstall requests
 
-# Exporter la liste des dépendances (pour partager ton projet)
+# Exporter la liste pour partager le projet
 pip freeze > requirements.txt
 
 # Installer depuis un requirements.txt
@@ -964,140 +778,106 @@ pip install -r requirements.txt
 
 ## Les environnements virtuels: isoler ses projets
 
-**Problème**: Tu travailles sur deux projets Python:
-- Projet A a besoin de `requests` version 2.28
-- Projet B a besoin de `requests` version 2.31
+**Le problème que j'ai compris**: Si deux projets nécessitent des versions différentes de la même bibliothèque et que j'installe tout globalement, il y a conflit.
 
-Si tu installes les deux globalement, ça crée des conflits.
-
-**Solution**: Un **environnement virtuel** crée un Python isolé par projet:
+**La solution**: Un environnement virtuel crée une installation Python isolée par projet.
 
 ```bash
-# Créer un environnement virtuel
-python -m venv mon_env
+# Créer l'environnement virtuel dans le dossier du projet
+python -m venv venv
 
-# L'activer (macOS/Linux)
-source mon_env/bin/activate
+# Activer (macOS/Linux)
+source venv/bin/activate
+# Le prompt change: (venv) $
 
-# L'activer (Windows)
-mon_env\Scripts\activate
+# Activer (Windows)
+venv\Scripts\activate
 
-# Ton terminal change:
-# (mon_env) $
+# Maintenant pip installe DANS ce venv seulement
+pip install flask
 
-# Maintenant pip installe DANS cet environnement
-pip install requests    # Installé seulement dans mon_env
-
-# Désactiver l'environnement
+# Désactiver
 deactivate
 
-# Supprimer l'environnement (juste supprimer le dossier)
-rm -rf mon_env
+# Supprimer (juste effacer le dossier)
+rm -rf venv
 ```
 
-**Règle d'or**: Crée un environnement virtuel pour CHAQUE projet Python. Ça évite tous les conflits.
+**Ma règle**: Je crée un venv pour chaque projet Python. Toujours.
 
 ## Importer des bibliothèques
-
-Il y a trois façons d'importer:
 
 ```python
 # 1. Import complet du module
 import math
 print(math.sqrt(25))    # 5.0
-print(math.pi)          # 3.141592...
+print(math.pi)          # 3.14159...
 
 # 2. Import d'une fonction spécifique
 from datetime import datetime
 print(datetime.now())   # 2025-05-22 14:30:00
 
 # 3. Import avec alias (raccourci)
-import pandas as pd     # Convention: pandas s'importe toujours comme pd
-import numpy as np
-
-# Tu peux combiner
-from os import path, listdir
+import pandas as pd    # Convention: toujours "pd" pour pandas
 ```
 
-## Créer ses propres modules
+## Créer mes propres modules
 
-Un module c'est juste un fichier `.py` que tu importes dans un autre:
+Un module c'est un fichier `.py` que j'importe dans un autre. Quand mes scripts grossissent, je les sépare en modules.
 
 ```python
-# --- Fichier: outils_reseau.py ---
-PI = 3.14159
+# --- outils_reseau.py ---
+PORTS_COURANTS = {22: "SSH", 80: "HTTP", 443: "HTTPS"}
 
-def scanner_port(hote, port):
-    """Vérifie si un port est ouvert"""
-    # code...
-    pass
-
-def convertir_ip(ip_str):
-    """Convertit une IP string en tuple"""
-    return tuple(int(x) for x in ip_str.split('.'))
+def resoudre_hostname(hote):
+    """Retourne l'IP d'un hostname."""
+    import socket
+    return socket.gethostbyname(hote)
 ```
 
 ```python
-# --- Fichier: main.py ---
-import outils_reseau                # Importer le module entier
+# --- main.py ---
+import outils_reseau
 
-outils_reseau.scanner_port("192.168.1.1", 22)
+ip = outils_reseau.resoudre_hostname("google.com")
+print(ip)
 
-# Ou importer seulement ce dont on a besoin
-from outils_reseau import scanner_port, convertir_ip
-
-scanner_port("192.168.1.1", 22)
-ip = convertir_ip("192.168.1.1")
-print(ip)    # (192, 168, 1, 1)
+# Ou importer seulement ce dont j'ai besoin
+from outils_reseau import PORTS_COURANTS, resoudre_hostname
 ```
 
-## Le bloc `if __name__ == "__main__":`
+## Le bloc if __name__ == "__main__":
 
-Ce bloc est fondamental dans les scripts Python:
+Ce bloc est fondamental. Je l'utilise systématiquement dans mes scripts:
 
 ```python
-# Mon module: utils.py
+# utils.py
 
 def addition(a, b):
     return a + b
 
-def multiplication(a, b):
-    return a * b
-
-# Ce bloc s'exécute SEULEMENT si on lance ce fichier directement
-# Il ne s'exécute PAS si on importe ce fichier depuis un autre script
+# Ce bloc s'exécute SEULEMENT si je lance ce fichier directement:
+# python utils.py
+#
+# Il ne s'exécute PAS si quelqu'un importe ce fichier:
+# import utils
 if __name__ == "__main__":
-    print("Tests du module utils:")
-    print(addition(2, 3))         # 5
-    print(multiplication(4, 5))   # 20
+    print(addition(2, 3))    # Test local
 ```
 
-**Pourquoi c'est important?**
-- Quand Python importe un module, il exécute TOUT le code dedans
-- Sans `if __name__ == "__main__":`, le code de test s'exécuterait à chaque import
-- Avec ce bloc, le code de test ne s'exécute que quand tu lances directement le fichier
+Sans ce bloc, le code de test s'exécuterait automatiquement à chaque import du module.
 
 ---
 
 # 7. Écrire un script professionnel
 
-## Structure d'un script Python
-
-```
-mon_script.py
-├── Shebang line (optionnel)
-├── Docstring du script
-├── Imports (standard library, puis externe)
-├── Constantes
-├── Fonctions
-└── Point d'entrée (if __name__ == "__main__")
-```
+## La structure que j'utilise
 
 ```python
 #!/usr/bin/env python3
 """
-Script de scan réseau basique.
-Usage: python scanner.py --target 192.168.1.1 --ports 1-100
+Description du script.
+Usage: python mon_script.py --target 192.168.1.1
 """
 
 # 1. Imports standard library
@@ -1107,520 +887,398 @@ import logging
 import argparse
 
 # 2. Imports bibliothèques externes
-try:
-    from rich.console import Console
-except ImportError:
-    print("Erreur: 'rich' n'est pas installé. Lancez: pip install rich")
-    sys.exit(1)
+from rich.console import Console
 
 # 3. Constantes
 VERSION = "1.0.0"
-TIMEOUT_DEFAUT = 1.0
-PORTS_COMMUNS = {22: "SSH", 80: "HTTP", 443: "HTTPS", 3306: "MySQL"}
+TIMEOUT = 1.0
 
 # 4. Fonctions
-def setup_logging(niveau=logging.INFO):
-    """Configure le système de logging."""
-    logging.basicConfig(
-        level=niveau,
-        format='%(asctime)s - %(levelname)s - %(message)s'
-    )
-
-def scanner_port(hote, port, timeout=TIMEOUT_DEFAUT):
-    """
-    Vérifie si un port TCP est ouvert.
-    
-    Returns:
-        bool: True si ouvert, False sinon
-    """
-    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    sock.settimeout(timeout)
-    
-    try:
-        result = sock.connect_ex((hote, port))
-        return result == 0
-    finally:
-        sock.close()
+def ma_fonction():
+    pass
 
 # 5. Point d'entrée
 if __name__ == "__main__":
-    setup_logging()
-    # Logique principale ici
+    # Logique principale
+    pass
 ```
 
-## Gérer les arguments avec argparse
+## argparse: gérer les arguments CLI
 
-`argparse` est la bibliothèque standard pour gérer les arguments en ligne de commande. Elle génère automatiquement l'aide (`--help`):
+`argparse` me permet de créer des interfaces en ligne de commande professionnelles avec validation et aide automatique.
 
 ```python
 import argparse
 
 def parser_arguments():
-    """Configure et parse les arguments du script."""
     parser = argparse.ArgumentParser(
-        description="Scanner de ports Python",
-        epilog="Exemple: python scanner.py --target 192.168.1.1 --ports 22,80,443"
+        description="Mon scanner de ports",
+        epilog="Exemple: python scanner.py --target 192.168.1.1 --ports 1-100"
     )
-    
+
     # Argument obligatoire
-    parser.add_argument(
-        "--target", "-t",
-        required=True,
-        help="Adresse IP ou hostname cible"
-    )
-    
-    # Argument optionnel avec valeur par défaut
-    parser.add_argument(
-        "--ports", "-p",
-        default="1-1024",
-        help="Ports à scanner: '1-100' ou '22,80,443' (défaut: 1-1024)"
-    )
-    
+    parser.add_argument("--target", "-t", required=True,
+                        help="IP ou hostname cible")
+
+    # Argument optionnel avec défaut
+    parser.add_argument("--ports", "-p", default="1-1024",
+                        help="Plage de ports (défaut: 1-1024)")
+
     # Argument numérique
-    parser.add_argument(
-        "--timeout",
-        type=float,
-        default=1.0,
-        help="Timeout en secondes (défaut: 1.0)"
-    )
-    
-    # Flag booléen (présent = True, absent = False)
-    parser.add_argument(
-        "--verbose", "-v",
-        action="store_true",
-        help="Mode verbeux"
-    )
-    
+    parser.add_argument("--timeout", type=float, default=1.0,
+                        help="Timeout en secondes (défaut: 1.0)")
+
+    # Flag booléen
+    parser.add_argument("--verbose", "-v", action="store_true",
+                        help="Mode verbeux")
+
     return parser.parse_args()
 
 if __name__ == "__main__":
     args = parser_arguments()
-    
     print(f"Cible: {args.target}")
     print(f"Ports: {args.ports}")
-    print(f"Timeout: {args.timeout}")
     print(f"Verbose: {args.verbose}")
 ```
 
-Utilisation:
 ```bash
 python scanner.py --target 192.168.1.1 --ports 22,80,443 --verbose
-python scanner.py -t 192.168.1.1 -p 1-100 -v
-python scanner.py --help   # Affiche l'aide automatiquement
+python scanner.py --help   # Affiche l'aide générée automatiquement
 ```
 
-## Logging: journaliser les événements
+## logging: journaliser les événements
 
-Au lieu de `print()`, utilise `logging` pour produire des logs structurés avec des niveaux de sévérité:
+Au lieu de `print()` partout, j'utilise `logging` pour avoir des logs propres avec niveaux de sévérité.
 
 ```python
 import logging
 
-# Configuration (à faire une seule fois au début)
 logging.basicConfig(
-    level=logging.DEBUG,                           # Niveau minimum à afficher
-    format='%(asctime)s - %(levelname)s - %(message)s',  # Format des messages
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('scan.log'),           # Écrire dans un fichier
-        logging.StreamHandler()                     # Afficher dans le terminal
+        logging.FileHandler('scan.log'),    # Dans un fichier
+        logging.StreamHandler()             # Dans le terminal
     ]
 )
 
-# Utilisation
-logging.debug("Message de débogage détaillé")     # Niveau le plus bas
-logging.info("Scan démarré sur 192.168.1.1")      # Information normale
-logging.warning("Port 23 (Telnet) trouvé ouvert") # Attention
-logging.error("Connexion échouée à 10.0.0.1")    # Erreur non-fatale
-logging.critical("Impossible d'ouvrir le socket") # Erreur fatale
+logging.debug("Message de debug (pas affiché si level=INFO)")
+logging.info("Scan démarré sur 192.168.1.1")
+logging.warning("Port Telnet ouvert (risque!)")
+logging.error("Connexion échouée")
+logging.critical("Erreur fatale")
 
 # Hiérarchie: DEBUG < INFO < WARNING < ERROR < CRITICAL
-# Si level=INFO, DEBUG ne s'affiche pas
+# Si level=INFO, les DEBUG ne s'affichent pas
 ```
 
 ## Gestion des erreurs: try/except
 
 ```python
-def lire_fichier(chemin):
-    """Lit un fichier de façon sécurisée."""
+def lire_fichier_ips(chemin):
     try:
-        with open(chemin, 'r') as fichier:
-            contenu = fichier.read()
-            return contenu
+        with open(chemin, 'r') as f:
+            return [ligne.strip() for ligne in f.readlines()]
     except FileNotFoundError:
-        print(f"Erreur: Le fichier '{chemin}' n'existe pas")
-        return None
+        print(f"Erreur: {chemin} n'existe pas")
+        return []
     except PermissionError:
-        print(f"Erreur: Permission refusée pour '{chemin}'")
-        return None
-    except Exception as e:        # Capturer n'importe quelle autre erreur
+        print(f"Erreur: Permission refusée pour {chemin}")
+        return []
+    except Exception as e:
         print(f"Erreur inattendue: {e}")
-        return None
+        return []
     finally:
-        print("Tentative de lecture terminée")    # S'exécute TOUJOURS
-
-# Sans gestion d'erreur, le script planterait si le fichier n'existe pas
-contenu = lire_fichier("config.txt")
-if contenu:
-    print(contenu)
+        print("Tentative de lecture terminée")  # S'exécute TOUJOURS
 ```
 
 ## Lire et écrire des fichiers
 
 ```python
-# Lire un fichier ligne par ligne
-with open('ips.txt', 'r') as fichier:
-    for ligne in fichier:
-        ip = ligne.strip()    # strip() supprime \n et espaces
+# Lire ligne par ligne (le plus courant pour les logs/listes d'IPs)
+with open('ips.txt', 'r') as f:
+    for ligne in f:
+        ip = ligne.strip()
         print(f"Scan de: {ip}")
 
-# Lire tout le contenu d'un coup
-with open('config.txt', 'r') as fichier:
-    contenu = fichier.read()
-
 # Lire toutes les lignes dans une liste
-with open('ips.txt', 'r') as fichier:
-    ips = [ligne.strip() for ligne in fichier.readlines()]
+with open('ips.txt', 'r') as f:
+    ips = [ligne.strip() for ligne in f.readlines()]
 
-# Écrire dans un fichier
-with open('resultats.txt', 'w') as fichier:   # 'w' écrase le fichier
-    fichier.write("Port 22: Ouvert\n")
-    fichier.write("Port 80: Fermé\n")
+# Écrire (écrase le fichier)
+with open('resultats.txt', 'w') as f:
+    f.write("Port 22: Ouvert\n")
+    f.write("Port 80: Ouvert\n")
 
 # Ajouter à un fichier existant
-with open('log.txt', 'a') as fichier:         # 'a' pour append
-    fichier.write("Nouveau scan effectué\n")
+with open('log.txt', 'a') as f:
+    f.write("Nouveau scan terminé\n")
 ```
 
 ## Déboguer son code
 
-**Méthode 1: print statements**
-
+**Méthode 1: print temporaires**
 ```python
 def calculer_discount(prix, taux):
-    print(f"DEBUG: prix={prix}, taux={taux}")    # Vérifier les entrées
+    print(f"DEBUG: prix={prix}, taux={taux}")
     discount = prix * taux
-    print(f"DEBUG: discount calculé={discount}")
+    print(f"DEBUG: discount={discount}")
     return prix - discount
 ```
 
-**Méthode 2: Lire les tracebacks**
-
-Quand Python plante, il affiche un traceback. Lire de bas en haut:
-
+**Méthode 2: Lire le traceback de bas en haut**
 ```
 Traceback (most recent call last):
-  File "scanner.py", line 42, in <module>    ← Point d'entrée
+  File "scanner.py", line 42, in <module>
     resultat = scanner("192.168.1.1")
-  File "scanner.py", line 18, in scanner     ← Appel de fonction
+  File "scanner.py", line 18, in scanner
     sock.connect((hote, port))
-TypeError: 'str' object cannot be interpreted as integer  ← L'ERREUR
+TypeError: 'str' object cannot be interpreted as integer
 ```
-
-L'erreur dit: `port` est une string, mais `connect()` attend un integer. Solution: `int(port)`.
+L'erreur est en bas: `port` est une string, `connect()` veut un int. Solution: `int(port)`.
 
 **Méthode 3: breakpoint() (Python 3.7+)**
-
 ```python
-def ma_fonction(x):
-    breakpoint()    # Le programme s'arrête ici, tu peux inspecter
-    return x * 2
-
-# Dans le debugger interactif:
-# n  → next (ligne suivante)
-# p x → print x (afficher la valeur de x)
-# c  → continue (reprendre l'exécution)
-# q  → quit
+def ma_fonction(data):
+    breakpoint()    # Le programme s'arrête ici, je peux inspecter
+    return data * 2
+# Dans le debugger: n=next, p variable=print, c=continue, q=quit
 ```
 
 ---
 
 # 8. Bibliothèques utiles en détail
 
-## Le module os: Interagir avec le système
+## os: interagir avec le système
 
 ```python
 import os
 
 # Lister les fichiers d'un dossier
-fichiers = os.listdir("/etc")
-for f in fichiers:
-    print(f)
+for item in os.listdir("/etc"):
+    chemin = os.path.join("/etc", item)
+    if os.path.isfile(chemin):
+        taille = os.path.getsize(chemin)
+        print(f"Fichier: {item} ({taille} bytes)")
+    else:
+        print(f"Dossier: {item}/")
 
-# Construire des chemins (compatible Windows et Linux)
-chemin = os.path.join("/home", "user", "documents", "scan.txt")
-# Linux: /home/user/documents/scan.txt
+# Vérifications
+print(os.path.exists("/etc/passwd"))    # True
+print(os.path.isfile("/etc/passwd"))    # True
+print(os.path.isdir("/etc"))            # True
 
-# Vérifier l'existence
-print(os.path.exists("/etc/passwd"))     # True
-print(os.path.isfile("/etc/passwd"))     # True
-print(os.path.isdir("/etc"))             # True
+# Construire des chemins (compatible Windows/Linux)
+chemin = os.path.join("/home", "pierre", "scan.txt")
 
-# Infos sur un fichier
-taille = os.path.getsize("/etc/passwd")
-print(f"Taille: {taille} bytes")
-
-# Créer un dossier
-os.makedirs("/tmp/mon_scan", exist_ok=True)   # exist_ok=True: pas d'erreur si existe déjà
-
-# Variables d'environnement
-home = os.environ.get("HOME", "/tmp")
+# Variables d'environnement (pour les secrets)
 cle_api = os.environ.get("API_KEY")
 
-# Exécuter une commande système
-os.system("ls -la")
+# Créer un dossier
+os.makedirs("/tmp/mon_scan", exist_ok=True)
 ```
 
-## Le module sys: L'interpréteur Python
+## sys: l'interpréteur Python
 
 ```python
 import sys
 
 # Arguments de la ligne de commande
-# Si tu lances: python script.py arg1 arg2
-print(sys.argv)       # ['script.py', 'arg1', 'arg2']
-print(sys.argv[0])    # 'script.py' (le script lui-même)
-print(sys.argv[1])    # 'arg1' (premier argument)
-
-# Version Python
-print(sys.version)    # '3.11.0 ...'
+# Lancement: python script.py 192.168.1.1 22
+print(sys.argv)     # ['script.py', '192.168.1.1', '22']
+print(sys.argv[0])  # 'script.py'
+print(sys.argv[1])  # '192.168.1.1'
 
 # Quitter le programme
 sys.exit(0)    # 0 = succès
 sys.exit(1)    # 1 = erreur
-
-# Écrire sur stdout et stderr
-sys.stdout.write("Message normal\n")
-sys.stderr.write("Message d'erreur\n")
 ```
 
-## Le module socket: Programmation réseau
+## argparse: arguments CLI (module dédié)
 
-`socket` est le module fondamental pour toute communication réseau en Python. Il fonctionne au niveau TCP/IP directement.
+Déjà couvert dans la partie 7. C'est la bibliothèque que j'utilise pour toutes mes interfaces CLI.
+
+## logging: journalisation (module dédié)
+
+Déjà couvert dans la partie 7.
+
+## socket: programmation réseau bas niveau
+
+`socket` est le module fondamental pour toute communication réseau. Il me permet de créer des connexions TCP/UDP directement.
 
 ```python
 import socket
-
-# --- Port Scanner basique ---
+import time
 
 def scanner_port(hote, port, timeout=1):
-    """Retourne True si le port est ouvert."""
+    """Retourne True si le port TCP est ouvert."""
     sock = socket.socket(
         socket.AF_INET,      # IPv4
-        socket.SOCK_STREAM   # TCP (utilise SOCK_DGRAM pour UDP)
+        socket.SOCK_STREAM   # TCP
     )
     sock.settimeout(timeout)
-    
+
     try:
         result = sock.connect_ex((hote, port))
-        return result == 0   # 0 = succès = port ouvert
+        return result == 0    # 0 = connexion réussie = port ouvert
     except socket.gaierror:
-        print(f"Impossible de résoudre {hote}")
         return False
     except socket.error:
         return False
     finally:
-        sock.close()    # Toujours fermer le socket!
+        sock.close()    # Toujours fermer le socket
 
-# Utilisation
-hote = "127.0.0.1"
-for port in [22, 80, 443, 3306, 8080]:
-    if scanner_port(hote, port):
-        print(f"Port {port}: OUVERT")
-    else:
-        print(f"Port {port}: fermé")
-
-# --- Résolution DNS ---
-
-# Trouver l'IP d'un domaine
+# Résolution DNS
 try:
     ip = socket.gethostbyname("google.com")
-    print(f"IP de google.com: {ip}")
+    print(f"IP: {ip}")
 except socket.gaierror:
-    print("Impossible de résoudre le nom")
+    print("Résolution impossible")
 
-# Trouver le hostname d'une IP (reverse DNS)
-try:
-    hostname = socket.gethostbyaddr("8.8.8.8")
-    print(f"Hostname: {hostname[0]}")
-except socket.herror:
-    print("Pas de reverse DNS")
+# Scan des ports courants
+PORTS_COURANTS = {21: "FTP", 22: "SSH", 23: "Telnet",
+                  80: "HTTP", 443: "HTTPS", 3306: "MySQL", 3389: "RDP"}
+
+hote = "127.0.0.1"
+for port, service in PORTS_COURANTS.items():
+    if scanner_port(hote, port):
+        print(f"  OUVERT  {port}/{service}")
 ```
 
-## La bibliothèque requests: HTTP simplifié
+## requests: requêtes HTTP
 
-`requests` est LA bibliothèque pour faire des requêtes HTTP/HTTPS. Bien plus simple que d'utiliser `socket` ou `urllib` directement.
+`requests` simplifie énormément les requêtes HTTP par rapport à d'utiliser `socket` directement. C'est la bibliothèque que j'utilise pour interagir avec des APIs et tester des applications web.
 
 ```python
 import requests
 
-# --- GET Request basique ---
-response = requests.get("https://example.com")
+# GET basique
+response = requests.get("https://example.com", timeout=5)
+print(response.status_code)                # 200
+print(response.headers.get("Server"))     # Apache/2.4...
 
-print(response.status_code)         # 200
-print(response.headers["Server"])   # Apache/2.4...
-print(response.text[:500])          # Le HTML de la page
-
-# --- Analyser les headers de sécurité ---
-def analyser_securite(url):
-    """Vérifie les headers de sécurité d'un site web."""
+# Analyser les headers de sécurité d'un site
+def analyser_headers_securite(url):
     try:
-        response = requests.get(url, timeout=5)
+        r = requests.get(url, timeout=5)
     except requests.exceptions.ConnectionError:
-        print(f"Impossible de se connecter à {url}")
+        print("Impossible de se connecter")
         return
-    except requests.exceptions.Timeout:
-        print(f"Timeout sur {url}")
-        return
-    
-    headers_securite = {
-        "Strict-Transport-Security": "Protection HTTPS forcée",
-        "Content-Security-Policy": "Protection XSS",
-        "X-Frame-Options": "Protection clickjacking",
-        "X-Content-Type-Options": "Protection MIME sniffing",
-        "Referrer-Policy": "Contrôle referrer",
-        "Permissions-Policy": "Contrôle permissions browser"
+
+    headers_a_verifier = {
+        "Strict-Transport-Security": "HSTS",
+        "Content-Security-Policy": "CSP",
+        "X-Frame-Options": "Anti-clickjacking",
+        "X-Content-Type-Options": "Anti-MIME sniffing"
     }
-    
-    print(f"\nAnalyse de {url} (Status: {response.status_code})")
-    print(f"Serveur: {response.headers.get('Server', 'Non divulgué')}")
-    print("\nHeaders de sécurité:")
-    
-    for header, description in headers_securite.items():
-        if header in response.headers:
-            print(f"  ✓ {header}: {response.headers[header][:60]}...")
+
+    print(f"Analyse de {url} (Status: {r.status_code})")
+    for header, description in headers_a_verifier.items():
+        if header in r.headers:
+            print(f"  ✓ {header} présent")
         else:
             print(f"  ✗ {header} ABSENT ({description})")
 
-analyser_securite("https://google.com")
+analyser_headers_securite("https://google.com")
 
-# --- POST Request ---
+# POST (formulaire)
 data = {"username": "admin", "password": "test"}
-response = requests.post("http://example.com/login", data=data)
+r = requests.post("http://example.com/login", data=data)
+print(r.status_code)
 
-# --- Headers personnalisés ---
-headers = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-    "Authorization": "Bearer mon_token_api"
-}
-response = requests.get("https://api.example.com/data", headers=headers)
-
-# --- Gérer les redirections et SSL ---
-response = requests.get(
-    "https://example.com",
-    allow_redirects=False,    # Ne pas suivre les redirections
-    verify=False,             # Ignorer les erreurs SSL (tests uniquement!)
-    timeout=10
-)
+# Avec headers personnalisés
+headers = {"User-Agent": "Mozilla/5.0", "Authorization": "Bearer TOKEN"}
+r = requests.get("https://api.example.com/data", headers=headers)
 ```
 
-## La bibliothèque rich: Terminal coloré
+## rich: output terminal coloré
 
-`rich` transforme la sortie de tes scripts en quelque chose de professionnel et lisible.
+`rich` transforme mes scripts en outils visuellement propres et professionnels.
 
 ```python
 from rich.console import Console
 from rich.table import Table
 from rich.panel import Panel
 from rich.progress import track
-from rich import print as rprint
 
 console = Console()
 
-# --- Texte coloré et formaté ---
-console.print("[bold green]Scan démarré![/bold green]")
+# Texte coloré
+console.print("[bold green]Scan démarré[/bold green]")
 console.print("[red]ERREUR: Connexion refusée[/red]")
 console.print("[yellow]ATTENTION: Port Telnet ouvert[/yellow]")
-console.print("[bold blue]Info: 3 ports ouverts trouvés[/bold blue]")
 
-# --- Tableau professionnel ---
+# Tableau
 table = Table(title="Résultats du scan")
 table.add_column("Port", style="cyan", width=8)
-table.add_column("Service", style="green", width=15)
+table.add_column("Service", style="green")
 table.add_column("État", width=10)
-table.add_column("Version", style="yellow")
 
-ports_trouves = [
-    (22, "SSH", "Ouvert", "OpenSSH 8.2"),
-    (80, "HTTP", "Ouvert", "Nginx 1.20"),
-    (443, "HTTPS", "Ouvert", "Nginx 1.20"),
-    (3306, "MySQL", "Fermé", "N/A"),
-]
+resultats = [(22, "SSH", "Ouvert"), (80, "HTTP", "Ouvert"), (443, "HTTPS", "Fermé")]
 
-for port, service, etat, version in ports_trouves:
+for port, service, etat in resultats:
     style = "green" if etat == "Ouvert" else "red"
-    table.add_row(str(port), service, f"[{style}]{etat}[/{style}]", version)
+    table.add_row(str(port), service, f"[{style}]{etat}[/{style}]")
 
 console.print(table)
 
-# --- Barre de progression ---
-ports_a_scanner = range(1, 101)
-resultats = []
-
-for port in track(ports_a_scanner, description="Scanning ports..."):
-    # scanner_port(port) ...
+# Barre de progression
+for port in track(range(1, 101), description="Scanning..."):
     pass
 
-# --- Panel (encadré) ---
-console.print(Panel.fit(
-    "[bold green]Scan terminé![/bold green]\n3 ports ouverts sur 100 testés",
-    title="Résumé",
-    border_style="blue"
-))
+# Panel
+console.print(Panel.fit("Scan terminé: 2 ports ouverts", title="Résumé"))
 ```
 
 ---
 
-# 9. Flask: créer une app web
+# 9. Flask: créer une application web
 
-## C'est quoi Flask?
+## Ce que j'ai compris
 
-Flask est un **framework web minimaliste** pour Python. Il te permet de créer des sites web et APIs en quelques lignes. Contrairement à Django (qui est "batteries included"), Flask est léger et ne te force pas à utiliser une structure particulière.
+Flask est un **micro-framework web** pour Python. Il me permet de créer des sites web et des APIs avec très peu de code. "Micro" signifie qu'il est léger et minimaliste: il fournit le strict nécessaire sans forcer une architecture particulière.
 
-En cybersécurité, Flask sert à:
-- Créer des panels d'administration pour tes outils
-- Simuler des serveurs web vulnérables (pour des labs)
-- Créer des C2 (Command & Control) minimalistes
-- Exposer des APIs pour tes scanners
+En cybersécurité, je l'utilise pour:
+- Créer des dashboards pour mes outils
+- Simuler des serveurs web vulnérables (labs)
+- Créer des APIs pour exposer mes scanners
 
-## Installation et premier démarrage
+## Installation et démarrage
 
 ```bash
-# Créer l'environnement
-mkdir mon_app_flask
-cd mon_app_flask
+mkdir mon_projet
+cd mon_projet
 python -m venv venv
 source venv/bin/activate
-
-# Installer Flask
 pip install flask
 ```
 
 ```python
-# --- app.py: Le fichier minimum Flask ---
-
+# app.py: le minimum Flask
 from flask import Flask
 
-# Créer l'application
 app = Flask(__name__)
 
-# Définir une route (URL → fonction)
 @app.route('/')
 def accueil():
     return '<h1>Bonjour depuis Flask!</h1>'
 
-# Lancer l'application
 if __name__ == '__main__':
-    app.run(debug=True)    # debug=True: rechargement auto + messages d'erreur
+    app.run(debug=True)
 ```
 
 ```bash
 python app.py
-# Ouvre http://127.0.0.1:5000 dans le browser
+# → http://127.0.0.1:5000
 ```
+
+`app = Flask(__name__)`: Crée l'instance Flask. `__name__` aide Flask à localiser les fichiers templates et static.
+
+`debug=True`: Rechargement automatique + messages d'erreur détaillés. **À ne jamais activer en production.**
 
 ## Les routes: mapper des URLs à des fonctions
 
-Une **route** associe une URL à une fonction Python. Quand l'utilisateur visite cette URL, la fonction s'exécute et retourne une réponse:
+Une route associe une URL à une fonction Python.
 
 ```python
 from flask import Flask, request
@@ -1631,112 +1289,109 @@ app = Flask(__name__)
 def accueil():
     return '<h1>Bienvenue!</h1>'
 
+# Route statique
 @app.route('/about')
 def a_propos():
-    return '<h1>À propos de ce scanner</h1>'
+    return '<h1>À propos</h1>'
 
-# Route dynamique: la valeur dans <> devient un paramètre
+# Route dynamique: Flask capture la valeur dans l'URL
 @app.route('/scan/<ip_cible>')
 def scanner(ip_cible):
     return f'<h1>Scan de {ip_cible}</h1>'
 
-# Route avec type spécifié
-@app.route('/port/<int:numero_port>')
-def infos_port(numero_port):
+# Route avec type forcé (retourne 404 si pas un int)
+@app.route('/port/<int:numero>')
+def infos_port(numero):
     services = {22: "SSH", 80: "HTTP", 443: "HTTPS"}
-    service = services.get(numero_port, "Inconnu")
-    return f'<p>Port {numero_port}: {service}</p>'
+    return f'{numero}: {services.get(numero, "Inconnu")}'
 
-# Accéder aux paramètres URL (?cle=valeur)
+# Paramètres URL (?cle=valeur)
 @app.route('/recherche')
 def recherche():
     # URL: /recherche?terme=admin&limite=10
     terme = request.args.get('terme', '')
     limite = request.args.get('limite', 10, type=int)
-    return f'<p>Recherche: {terme} (limite: {limite})</p>'
+    return f'Recherche: {terme} (limite: {limite})'
 ```
 
 ## Méthodes HTTP: GET et POST
 
-Par défaut, les routes acceptent seulement **GET**. Pour accepter **POST** (formulaires, API), il faut le spécifier:
+Par défaut, les routes acceptent seulement GET. Pour les formulaires et les APIs, j'ajoute POST.
 
 ```python
-from flask import Flask, request, redirect, url_for
+from flask import Flask, request
 
 app = Flask(__name__)
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        # Récupérer les données du formulaire
         username = request.form.get('username')
         password = request.form.get('password')
-        
-        # Vérification (exemple simple)
-        if username == "admin" and password == "secret123":
+
+        if username == "admin" and password == "secret":
             return f'<h1>Bienvenue {username}!</h1>'
         else:
             return '<h1>Identifiants incorrects</h1>', 401
-    
-    # GET: Afficher le formulaire
+
+    # GET: afficher le formulaire
     return '''
         <form method="post">
-            <label>Nom d'utilisateur: <input type="text" name="username"></label><br>
-            <label>Mot de passe: <input type="password" name="password"></label><br>
-            <input type="submit" value="Connexion">
+            <input type="text" name="username" placeholder="Nom d'utilisateur"><br>
+            <input type="password" name="password" placeholder="Mot de passe"><br>
+            <button type="submit">Connexion</button>
         </form>
     '''
 ```
 
-## Templates Jinja2: HTML dynamique
+## Templates Jinja2: séparer Python et HTML
 
-Écrire du HTML directement dans Python est illisible. Flask utilise **Jinja2** pour séparer le Python du HTML:
+Écrire du HTML dans des strings Python est illisible. Flask utilise **Jinja2** pour mettre le HTML dans des fichiers séparés.
 
-**Structure du projet**:
+**Structure requise**:
 ```
-mon_app/
+mon_projet/
 ├── app.py
-└── templates/
+├── static/
+│   └── css/
+│       └── style.css
+└── templates/        ← Flask cherche ce dossier par défaut
     ├── base.html
-    ├── index.html
-    └── resultats.html
+    └── index.html
 ```
 
 ```html
-<!-- templates/base.html (template parent) -->
+<!-- templates/base.html: template parent -->
 <!DOCTYPE html>
 <html>
 <head>
-    <title>{% block titre %}Mon Scanner{% endblock %}</title>
+    <title>{% block titre %}Mon App{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <nav>
-        <a href="/">Accueil</a> | <a href="/scan">Scanner</a>
-    </nav>
-    
+    <nav><a href="{{ url_for('accueil') }}">Accueil</a></nav>
     {% block contenu %}{% endblock %}
 </body>
 </html>
 ```
 
 ```html
-<!-- templates/index.html (hérite de base.html) -->
+<!-- templates/index.html: hérite de base.html -->
 {% extends "base.html" %}
 
-{% block titre %}Accueil{% endblock %}
+{% block titre %}Résultats{% endblock %}
 
 {% block contenu %}
-<h1>Bienvenue, {{ nom_utilisateur }}!</h1>
+<h1>Bienvenue, {{ nom }}!</h1>
 
-{% if ports_ouverts %}
-    <h2>Ports ouverts:</h2>
+{% if ports %}
     <ul>
-    {% for port in ports_ouverts %}
+    {% for port in ports %}
         <li>Port {{ port.numero }}: {{ port.service }}</li>
     {% endfor %}
     </ul>
 {% else %}
-    <p>Aucun port ouvert trouvé.</p>
+    <p>Aucun port ouvert.</p>
 {% endif %}
 {% endblock %}
 ```
@@ -1751,93 +1406,73 @@ app = Flask(__name__)
 def accueil():
     ports = [
         {"numero": 22, "service": "SSH"},
-        {"numero": 80, "service": "HTTP"},
-        {"numero": 443, "service": "HTTPS"}
+        {"numero": 80, "service": "HTTP"}
     ]
-    return render_template(
-        'index.html',
-        nom_utilisateur="Pierre",
-        ports_ouverts=ports
-    )
+    return render_template('index.html', nom="Pierre", ports=ports)
 ```
+
+### Syntaxe Jinja2 que j'utilise
+
+| Syntaxe | Rôle | Exemple |
+|---------|------|---------|
+| `{{ }}` | Afficher une valeur | `{{ post.title }}` |
+| `{% %}` | Logique (boucle, condition) | `{% for p in posts %}` |
+| `{# #}` | Commentaire (non rendu) | `{# TODO: pagination #}` |
 
 ## API JSON avec Flask
 
-Flask est aussi excellent pour créer des APIs qui retournent du JSON:
-
 ```python
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, abort
 
 app = Flask(__name__)
 
-# Base de données fictive
 machines = {
     "192.168.1.1": {"os": "Linux", "ports": [22, 80]},
-    "192.168.1.2": {"os": "Windows", "ports": [80, 443, 3389]},
+    "192.168.1.2": {"os": "Windows", "ports": [80, 443, 3389]}
 }
 
 @app.route('/api/machines', methods=['GET'])
 def liste_machines():
-    """Retourner toutes les machines."""
     return jsonify(machines)
 
 @app.route('/api/machines/<ip>', methods=['GET'])
 def infos_machine(ip):
-    """Retourner les infos d'une machine spécifique."""
-    if ip in machines:
-        return jsonify(machines[ip])
-    else:
-        return jsonify({"erreur": "Machine non trouvée"}), 404
+    if ip not in machines:
+        abort(404)
+    return jsonify(machines[ip])
 
-@app.route('/api/scan', methods=['POST'])
-def ajouter_scan():
-    """Ajouter un résultat de scan."""
+@app.route('/api/machines', methods=['POST'])
+def ajouter_machine():
     data = request.get_json()
-    
     if not data or "ip" not in data:
         return jsonify({"erreur": "IP requise"}), 400
-    
-    ip = data["ip"]
-    machines[ip] = {
-        "os": data.get("os", "Inconnu"),
-        "ports": data.get("ports", [])
-    }
-    
-    return jsonify({"message": f"Machine {ip} ajoutée"}), 201
-
-if __name__ == '__main__':
-    app.run(debug=True)
+    machines[data["ip"]] = {"os": data.get("os", "?"), "ports": data.get("ports", [])}
+    return jsonify({"message": "Machine ajoutée"}), 201
 ```
 
 ---
 
 # 10. Projet pratique: Port Scanner complet
 
-## Objectif
+## Ce que j'ai construit
 
-Construire un scanner de ports complet avec:
-- Arguments en ligne de commande (argparse)
-- Scan de ports par range ou liste
-- Output formaté avec rich
-- Logging dans un fichier
-- Gestion des erreurs
+Un scanner de ports qui combine tout ce que j'ai appris dans ce module: argparse pour l'interface CLI, socket pour le scan réseau, rich pour le rendu visuel, et logging pour la journalisation.
 
 ## Structure du projet
 
 ```
 port_scanner/
 ├── venv/
-├── scanner.py         ← Script principal
-├── requirements.txt   ← pip freeze
-└── README.md
+├── scanner.py
+└── requirements.txt
 ```
 
-## Le script complet
+## Le script
 
 ```python
 #!/usr/bin/env python3
 """
-Port Scanner Python - Outil pédagogique
+Port Scanner — outil d'apprentissage
 Usage: python scanner.py --target 127.0.0.1 --start 1 --end 100
 """
 
@@ -1852,37 +1487,27 @@ from rich.table import Table
 from rich.progress import track
 from rich.panel import Panel
 
-
-# ── CONSTANTES ────────────────────────────────────────────────────────────────
+# ── Constantes ────────────────────────────────────────────────────────────────
 
 VERSION = "1.0.0"
 TIMEOUT_DEFAUT = 1.0
 
 SERVICES_CONNUS = {
-    21: "FTP",
-    22: "SSH",
-    23: "Telnet",
-    25: "SMTP",
-    53: "DNS",
-    80: "HTTP",
-    110: "POP3",
-    143: "IMAP",
-    443: "HTTPS",
-    445: "SMB",
-    3306: "MySQL",
-    3389: "RDP",
-    5432: "PostgreSQL",
-    6379: "Redis",
-    8080: "HTTP-Alt",
-    8443: "HTTPS-Alt",
-    27017: "MongoDB"
+    21: "FTP",    22: "SSH",   23: "Telnet", 25: "SMTP",
+    53: "DNS",    80: "HTTP",  110: "POP3",  143: "IMAP",
+    443: "HTTPS", 445: "SMB",  3306: "MySQL", 3389: "RDP",
+    5432: "PostgreSQL", 6379: "Redis", 8080: "HTTP-Alt"
 }
 
+PORTS_A_RISQUE = {
+    21: ("Élevé", "red"),     23: ("Critique", "bold red"),
+    445: ("Élevé", "red"),    3389: ("Élevé", "red"),
+    3306: ("Moyen", "yellow")
+}
 
-# ── CONFIGURATION ─────────────────────────────────────────────────────────────
+# ── Configuration ─────────────────────────────────────────────────────────────
 
 def configurer_logging():
-    """Configure le logging dans un fichier et dans le terminal."""
     logging.basicConfig(
         level=logging.INFO,
         format='%(asctime)s - %(levelname)s - %(message)s',
@@ -1892,203 +1517,131 @@ def configurer_logging():
         ]
     )
 
-
 def parser_arguments():
-    """Configure et parse les arguments de la ligne de commande."""
     parser = argparse.ArgumentParser(
         description=f"Port Scanner v{VERSION}",
         epilog="Exemple: python scanner.py --target 127.0.0.1 --start 1 --end 1024"
     )
-    
-    parser.add_argument(
-        "--target", "-t",
-        required=True,
-        help="IP ou hostname cible"
-    )
-    
-    parser.add_argument(
-        "--start", "-s",
-        type=int,
-        default=1,
-        help="Port de début (défaut: 1)"
-    )
-    
-    parser.add_argument(
-        "--end", "-e",
-        type=int,
-        default=1024,
-        help="Port de fin (défaut: 1024)"
-    )
-    
-    parser.add_argument(
-        "--timeout",
-        type=float,
-        default=TIMEOUT_DEFAUT,
-        help=f"Timeout en secondes (défaut: {TIMEOUT_DEFAUT})"
-    )
-    
-    parser.add_argument(
-        "--verbose", "-v",
-        action="store_true",
-        help="Mode verbeux"
-    )
-    
+    parser.add_argument("--target", "-t", required=True,
+                        help="IP ou hostname cible")
+    parser.add_argument("--start", "-s", type=int, default=1,
+                        help="Port de début (défaut: 1)")
+    parser.add_argument("--end", "-e", type=int, default=1024,
+                        help="Port de fin (défaut: 1024)")
+    parser.add_argument("--timeout", type=float, default=TIMEOUT_DEFAUT,
+                        help=f"Timeout en secondes (défaut: {TIMEOUT_DEFAUT})")
     return parser.parse_args()
 
-
-# ── LOGIQUE DE SCAN ────────────────────────────────────────────────────────────
+# ── Logique réseau ─────────────────────────────────────────────────────────────
 
 def resoudre_hote(hote):
-    """
-    Résout un hostname en IP.
-    
-    Returns:
-        str: L'adresse IP, ou None si résolution échoue
-    """
     try:
-        ip = socket.gethostbyname(hote)
-        return ip
+        return socket.gethostbyname(hote)
     except socket.gaierror:
         return None
 
-
 def scanner_port(hote, port, timeout):
-    """
-    Vérifie si un port TCP est ouvert.
-    
-    Returns:
-        bool: True si ouvert
-    """
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     sock.settimeout(timeout)
-    
     try:
-        result = sock.connect_ex((hote, port))
-        return result == 0
+        return sock.connect_ex((hote, port)) == 0
     except socket.error:
         return False
     finally:
         sock.close()
 
-
-def scanner_plage(hote, port_debut, port_fin, timeout, console):
-    """
-    Scanne une plage de ports et retourne les ports ouverts.
-    
-    Returns:
-        list: Liste de dicts {port, service}
-    """
+def scanner_plage(hote, debut, fin, timeout):
     ports_ouverts = []
-    plage = range(port_debut, port_fin + 1)
-    
-    for port in track(plage, description="[cyan]Scanning...[/cyan]"):
+    for port in track(range(debut, fin + 1), description="[cyan]Scanning...[/cyan]"):
         if scanner_port(hote, port, timeout):
             service = SERVICES_CONNUS.get(port, "?")
             ports_ouverts.append({"port": port, "service": service})
             logging.info(f"Port ouvert: {hote}:{port} ({service})")
-    
     return ports_ouverts
 
-
-# ── AFFICHAGE ──────────────────────────────────────────────────────────────────
+# ── Affichage ──────────────────────────────────────────────────────────────────
 
 def afficher_resultats(hote, ip, ports_ouverts, duree, console):
-    """Affiche les résultats dans un tableau formaté."""
-    
     if not ports_ouverts:
         console.print("[yellow]Aucun port ouvert trouvé.[/yellow]")
         return
-    
-    table = Table(
-        title=f"Résultats du scan - {hote} ({ip})",
-        show_header=True,
-        header_style="bold magenta"
-    )
-    
-    table.add_column("Port", style="cyan", width=8, justify="right")
-    table.add_column("Service", style="green", width=15)
-    table.add_column("Risque", width=12)
-    
-    PORTS_RISQUES = {
-        21: ("Élevé", "red"),
-        23: ("Critique", "bold red"),
-        445: ("Élevé", "red"),
-        3389: ("Élevé", "red"),
-        3306: ("Moyen", "yellow"),
-        27017: ("Moyen", "yellow"),
-    }
-    
+
+    table = Table(title=f"Résultats — {hote} ({ip})", header_style="bold magenta")
+    table.add_column("Port",    style="cyan",   width=8,  justify="right")
+    table.add_column("Service", style="green",  width=15)
+    table.add_column("Risque",                  width=12)
+
     for info in ports_ouverts:
-        port = info["port"]
-        service = info["service"]
-        risque_label, risque_style = PORTS_RISQUES.get(port, ("Faible", "green"))
-        
-        table.add_row(
-            str(port),
-            service,
-            f"[{risque_style}]{risque_label}[/{risque_style}]"
-        )
-    
+        port, service = info["port"], info["service"]
+        label, style = PORTS_A_RISQUE.get(port, ("Faible", "green"))
+        table.add_row(str(port), service, f"[{style}]{label}[/{style}]")
+
     console.print(table)
     console.print(Panel.fit(
         f"[bold green]{len(ports_ouverts)} port(s) ouvert(s)[/bold green] "
-        f"trouvé(s) en [cyan]{duree:.2f}s[/cyan]",
+        f"en [cyan]{duree:.2f}s[/cyan]",
         title="Résumé"
     ))
 
-
-# ── POINT D'ENTRÉE ─────────────────────────────────────────────────────────────
+# ── Point d'entrée ─────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
     configurer_logging()
     console = Console()
     args = parser_arguments()
-    
-    # Résolution du hostname
+
     ip = resoudre_hote(args.target)
     if not ip:
-        console.print(f"[red]Erreur: Impossible de résoudre '{args.target}'[/red]")
+        console.print(f"[red]Impossible de résoudre '{args.target}'[/red]")
         sys.exit(1)
-    
-    # Afficher le panneau de démarrage
+
     console.print(Panel.fit(
         f"[bold blue]Port Scanner v{VERSION}[/bold blue]\n"
-        f"Cible: [cyan]{args.target}[/cyan] ({ip})\n"
-        f"Ports: [cyan]{args.start}[/cyan] → [cyan]{args.end}[/cyan]\n"
+        f"Cible:   [cyan]{args.target}[/cyan] ({ip})\n"
+        f"Ports:   [cyan]{args.start}[/cyan] → [cyan]{args.end}[/cyan]\n"
         f"Timeout: [cyan]{args.timeout}s[/cyan]",
         title="Configuration"
     ))
-    
-    # Lancer le scan
-    logging.info(f"Scan démarré: {args.target} ({ip}), ports {args.start}-{args.end}")
+
     debut = time.time()
-    
-    ports_ouverts = scanner_plage(ip, args.start, args.end, args.timeout, console)
-    
+    logging.info(f"Scan démarré: {args.target} ({ip}), ports {args.start}-{args.end}")
+
+    ports = scanner_plage(ip, args.start, args.end, args.timeout)
     duree = time.time() - debut
-    logging.info(f"Scan terminé: {len(ports_ouverts)} ports ouverts, durée {duree:.2f}s")
-    
-    # Afficher les résultats
-    afficher_resultats(args.target, ip, ports_ouverts, duree, console)
+
+    logging.info(f"Scan terminé: {len(ports)} ports ouverts, durée {duree:.2f}s")
+    afficher_resultats(args.target, ip, ports, duree, console)
 ```
 
 ## Utilisation
 
 ```bash
-# Installer les dépendances
 pip install rich
 
-# Scanner localhost
 python scanner.py --target 127.0.0.1
-
-# Scanner une plage spécifique
 python scanner.py --target 192.168.1.1 --start 1 --end 100
-
-# Avec timeout plus court
 python scanner.py --target 192.168.1.1 --end 100 --timeout 0.5
-
-# Voir l'aide
 python scanner.py --help
 ```
 
 ---
+
+## Récapitulatif de ce module
+
+| Concept | Ce que j'ai appris | Application concrète |
+|---------|-------------------|---------------------|
+| Variables | Nommer et stocker des données | Stocker IPs, ports, résultats |
+| Types | str, int, float, bool, list, dict | Structures de scan, configs |
+| Conditions | Décisions selon l'état | Décider si un port est risqué |
+| Boucles | Répéter des actions | Scanner N ports automatiquement |
+| Fonctions | Organiser en blocs réutilisables | Modulariser un outil |
+| argparse | Interface CLI | Options et flags professionnels |
+| logging | Journalisation | Audit trail des scans |
+| socket | Réseau bas niveau | Scanner des ports TCP |
+| requests | HTTP simplifié | Analyser des apps web |
+| rich | Terminal coloré | Outils visuellement soignés |
+| Flask | Framework web | Dashboard pour mes outils |
+
+---
+
+**Progression suivante**: Pratiquer avec les exercices SQL Injection et XSS, puis connecter Flask à une vraie base de données (Flask-SQLAlchemy).
