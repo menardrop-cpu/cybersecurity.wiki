@@ -46,17 +46,6 @@ J'utilise la **Community Edition** (gratuite), qui inclut:
 - Intruder (automatiser des attaques, limité en mode démo)
 - Decoder, Sequencer, Comparer
 
-## Mise en place
-
-```bash
-# Jedha CLI: lancer DVWA (Damn Vulnerable Web App)
-jedha-cli start dvwa
-
-# Accéder à l'app
-# URL: http://10.10.1.45
-# Login: admin / password
-# Mettre le niveau de sécurité sur "Low"
-```
 
 ## L'outil Proxy: intercepter les requêtes
 
