@@ -1,4 +1,4 @@
-# Burp Suite — Notes complètes
+# Burp 
 
 > Mes notes de référence sur Burp Suite : interface, modules, workflows d'attaque, et techniques concrètes.  
 
@@ -8,11 +8,11 @@
 
 1. [C'est quoi Burp Suite exactement ?](#1-cest-quoi-burp-suite-exactement-)
 2. [Installation et configuration initiale](#2-installation-et-configuration-initiale)
-3. [Module Proxy — l'intercepteur](#3-module-proxy--lintercepteur)
-4. [Module Repeater — rejouer et tester](#4-module-repeater--rejouer-et-tester)
-5. [Module Intruder — automatiser les attaques](#5-module-intruder--automatiser-les-attaques)
-6. [Module Decoder — encoder et décoder](#6-module-decoder--encoder-et-décoder)
-7. [Module Scanner — détection automatique](#7-module-scanner--détection-automatique)
+3. [Module Proxy l'intercepteur](#3-module-proxy--lintercepteur)
+4. [Module Repeater rejouer et tester](#4-module-repeater--rejouer-et-tester)
+5. [Module Intruder automatiser les attaques](#5-module-intruder--automatiser-les-attaques)
+6. [Module Decoder encoder et décoder](#6-module-decoder--encoder-et-décoder)
+7. [Module Scanner détection automatique](#7-module-scanner--détection-automatique)
 8. [Module Comparer](#8-module-comparer)
 9. [Techniques d'attaque concrètes](#9-techniques-dattaque-concrètes)
    - [SQL Injection via Burp](#91-sql-injection-via-burp)
@@ -43,13 +43,13 @@ Navigateur ← [Burp intercept] ← Serveur
 
 **Pourquoi c'est puissant :**
 
-Toute la "sécurité" frontend (JavaScript de validation, boutons désactivés, champs cachés, limites de longueur dans les formulaires) est contournée automatiquement. Ces protections s'exécutent dans mon navigateur — mais Burp intercepte la requête après elles, avant qu'elle parte vers le serveur. Je peux donc envoyer exactement ce que je veux, peu importe ce que l'interface graphique prétend interdire.
+Toute la "sécurité" frontend (JavaScript de validation, boutons désactivés, champs cachés, limites de longueur dans les formulaires) est contournée automatiquement. Ces protections s'exécutent dans mon navigateur mais Burp intercepte la requête après elles, avant qu'elle parte vers le serveur. Je peux donc envoyer exactement ce que je veux, peu importe ce que l'interface graphique prétend interdire.
 
 **Les versions :**
 
-* **Community Edition** — gratuite, fonctionnalités limitées (pas de scanner automatique, Intruder bridé)
-* **Professional** — payante (~449$/an), scanner actif, Intruder sans limite, Burp Collaborator
-* **Enterprise** — pour les équipes, intégration CI/CD
+* **Community Edition** gratuite, fonctionnalités limitées (pas de scanner automatique, Intruder bridé)
+* **Professional**  payante (~449$/an), scanner actif, Intruder sans limite, Burp Collaborator
+* **Enterprise** pour les équipes, intégration CI/CD
 
 Dans le cadre de ma formation Jedha, je travaille avec la version Community et les labs PortSwigger.
 
@@ -71,7 +71,7 @@ sudo apt update && sudo apt install burpsuite
 
 Burp écoute par défaut sur `127.0.0.1:8080`. Je dois dire à mon navigateur d'envoyer son trafic là.
 
-**Méthode recommandée — FoxyProxy (extension Firefox/Chrome) :**
+**Méthode recommandée FoxyProxy (extension Firefox/Chrome) :**
 
 ```
 1. Installer l'extension FoxyProxy
@@ -99,7 +99,7 @@ Sans ce certificat, mon navigateur refusera les connexions HTTPS interceptées p
 5. Cocher "Faire confiance à ce CA pour identifier les sites web"
 ```
 
-Une fois fait, Burp peut déchiffrer tout mon trafic HTTPS sans alertes. Il se positionne comme un proxy de confiance entre moi et le serveur — il maintient sa propre connexion TLS vers le vrai serveur d'un côté, et une autre connexion TLS avec mon navigateur de l'autre.
+Une fois fait, Burp peut déchiffrer tout mon trafic HTTPS sans alertes. Il se positionne comme un proxy de confiance entre moi et le serveur: il maintient sa propre connexion TLS vers le vrai serveur d'un côté, et une autre connexion TLS avec mon navigateur de l'autre.
 
 ### Vérifier que ça marche
 
@@ -112,7 +112,7 @@ Une fois fait, Burp peut déchiffrer tout mon trafic HTTPS sans alertes. Il se p
 
 ---
 
-## 3. Module Proxy — l'intercepteur
+## 3. Module Proxy l'intercepteur
 
 C'est le cœur de Burp. Tout passe par là.
 
@@ -124,10 +124,10 @@ Burp Suite → Proxy → Intercept
 
 Quand "Intercept is on", chaque requête HTTP que mon navigateur envoie est capturée et mise en pause ici. Je la vois en clair, je peux la modifier, puis je choisis quoi faire :
 
-* **Forward** — envoyer la requête telle quelle (ou modifiée) au serveur
-* **Drop** — abandonner la requête (le serveur ne la reçoit jamais)
-* **Action** — envoyer vers Repeater, Intruder, Scanner, etc.
-* **Intercept is off** — désactiver l'interception (les requêtes passent sans être bloquées)
+* **Forward** envoyer la requête telle quelle (ou modifiée) au serveur
+* **Drop**  abandonner la requête (le serveur ne la reçoit jamais)
+* **Action**  envoyer vers Repeater, Intruder, Scanner, etc.
+* **Intercept is off**  désactiver l'interception (les requêtes passent sans être bloquées)
 
 **Une requête interceptée ressemble à ça :**
 
@@ -142,7 +142,7 @@ Cookie: session=a3f9b2c1e8d7
 username=admin&password=1234
 ```
 
-Je peux modifier n'importe quel champ directement dans l'éditeur. Changer `password=1234` en `password=' OR '1'='1`, changer un header, ajouter un cookie — tout est éditable.
+Je peux modifier n'importe quel champ directement dans l'éditeur. Changer `password=1234` en `password=' OR '1'='1`, changer un header, ajouter un cookie tout est éditable.
 
 ### L'onglet HTTP History
 
@@ -159,7 +159,7 @@ C'est le journal de tout le trafic HTTP qui a transité par Burp, même quand l'
 **Ce que j'y cherche en priorité :**
 
 ```
-→ Requêtes POST (formulaires, APIs — souvent les plus intéressantes)
+→ Requêtes POST (formulaires, APIs  souvent les plus intéressantes)
 → Paramètres dans l'URL (?id=, ?user=, ?file=)
 → Headers Authorization (Bearer tokens, Basic auth)
 → Cookies de session
@@ -185,7 +185,7 @@ Burp Suite → Target → Scope → Add
 → Cocher "Use advanced scope control" pour plus de précision
 ```
 
-Une fois le scope défini, dans HTTP History je filtre sur "Show only in-scope items" — je ne vois plus que le trafic de ma cible.
+Une fois le scope défini, dans HTTP History je filtre sur "Show only in-scope items" je ne vois plus que le trafic de ma cible.
 
 ### L'onglet WebSockets History
 
@@ -193,13 +193,13 @@ Pour les applications qui utilisent WebSockets (connexions persistantes bidirect
 
 ---
 
-## 4. Module Repeater — rejouer et tester
+## 4. Module Repeater  rejouer et tester
 
 ```
 Burp Suite → Repeater
 ```
 
-Le Repeater est mon outil de test manuel. Je lui envoie une requête depuis Proxy ou HTTP History (clic droit → "Send to Repeater"), et je peux la rejouer autant de fois que je veux en la modifiant à chaque fois — sans avoir à repasser par le navigateur.
+Le Repeater est mon outil de test manuel. Je lui envoie une requête depuis Proxy ou HTTP History (clic droit → "Send to Repeater"), et je peux la rejouer autant de fois que je veux en la modifiant à chaque fois sans avoir à repasser par le navigateur.
 
 **Workflow type :**
 
@@ -213,20 +213,20 @@ Le Repeater est mon outil de test manuel. Je lui envoie une requête depuis Prox
 7. Je compare les réponses pour détecter des comportements anormaux
 ```
 
-**Exemple — tester une injection SQL manuellement :**
+**Exemple : tester une injection SQL manuellement :**
 
 ```http
 # Requête originale
 GET /user?id=1 HTTP/1.1
 Host: target.com
 
-# Test 1 — apostrophe simple pour provoquer une erreur SQL
+# Test 1  apostrophe simple pour provoquer une erreur SQL
 GET /user?id=1' HTTP/1.1
 
-# Test 2 — toujours vrai (pour récupérer tous les enregistrements)
+# Test 2 toujours vrai (pour récupérer tous les enregistrements)
 GET /user?id=1 OR 1=1-- HTTP/1.1
 
-# Test 3 — blind SQLi par temporisation
+# Test 3  blind SQLi par temporisation
 GET /user?id=1 AND SLEEP(5)-- HTTP/1.1
 ```
 
@@ -250,13 +250,13 @@ Dans Repeater, chaque requête envoyée est conservée dans un historique (flèc
 
 ---
 
-## 5. Module Intruder — automatiser les attaques
+## 5. Module Intruder automatiser les attaques
 
 ```
 Burp Suite → Intruder
 ```
 
-L'Intruder automatise les requêtes répétitives — brute force, fuzzing, tests de paramètres multiples. Je lui donne une requête, je lui indique où injecter (les positions), je lui donne une liste de valeurs (le payload), et il envoie tout ça automatiquement.
+L'Intruder automatise les requêtes répétitives brute force, fuzzing, tests de paramètres multiples. Je lui donne une requête, je lui indique où injecter (les positions), je lui donne une liste de valeurs (le payload), et il envoie tout ça automatiquement.
 
 **Note importante :** En version Community, l'Intruder est fortement bridé (délai artificiel de 1 seconde entre les requêtes). Pour du fuzzing rapide, je préfère `ffuf` ou `wfuzz` en ligne de commande.
 
@@ -328,13 +328,13 @@ Payload 2 : [password, 1234, azerty]
 ### Analyser les résultats
 
 Je trie les résultats par :
-* **Status** — un 200 là où j'attendais des 401 = bingo
-* **Length** — une réponse plus longue que les autres = contenu différent retourné
-* **Time** — une réponse plus lente = potentiel blind SQLi avec SLEEP
+* **Status** un 200 là où j'attendais des 401 = bingo
+* **Length**  une réponse plus longue que les autres = contenu différent retourné
+* **Time** une réponse plus lente = potentiel blind SQLi avec SLEEP
 
 ---
 
-## 6. Module Decoder — encoder et décoder
+## 6. Module Decoder encoder et décoder
 
 ```
 Burp Suite → Decoder
@@ -365,7 +365,7 @@ Le Decoder me permet de transformer des données dans tous les formats d'encodag
 6. Je copie le résultat et je le recolle dans Repeater ou Proxy
 ```
 
-**Exemple — décoder un JWT manuellement dans Decoder :**
+**Exemple : décoder un JWT manuellement dans Decoder :**
 
 ```
 JWT complet :
@@ -400,7 +400,7 @@ Utile pour contourner des filtres qui ne font qu'un seul niveau de décodage.
 
 ---
 
-## 7. Module Scanner — détection automatique
+## 7. Module Scanner : détection automatique
 
 ```
 Burp Suite → Scanner  (Pro uniquement en actif, passif disponible en Community)
@@ -423,7 +423,7 @@ Burp Suite → Dashboard → Issue activity
 
 ### Scanner actif (Pro seulement)
 
-Lance des tests automatiques sur les endpoints — il envoie des payloads spécifiques pour détecter :
+Lance des tests automatiques sur les endpoints: il envoie des payloads spécifiques pour détecter :
 
 * SQL Injection
 * XSS (réfléchi, stocké, DOM-based)
@@ -671,7 +671,7 @@ Partie 2 (payload) décodée en Base64 URL-safe :
 → La signature (partie 3) est maintenant invalide
 ```
 
-**Attaque "alg: none" — tenter de bypasser la vérification de signature :**
+**Attaque "alg: none" tenter de bypasser la vérification de signature :**
 
 ```
 Nouveau header encodé :
@@ -735,7 +735,7 @@ Attack type : Pitchfork avec macro pour ré-extraire le token à chaque round
 
 ### 9.6 Fuzzing de répertoires via Intruder
 
-Je cherche des chemins cachés sur l'application — pages d'admin, endpoints d'API non documentés, fichiers de configuration exposés.
+Je cherche des chemins cachés sur l'application : pages d'admin, endpoints d'API non documentés, fichiers de configuration exposés.
 
 ```http
 # Requête de base
@@ -919,10 +919,10 @@ Les extensions s'installent via le BApp Store intégré (Burp → Extender → B
 | Extension | Utilité |
 |---|---|
 | **JWT Editor** | Décoder, modifier, et attaquer les JWT directement dans Repeater |
-| **Autorize** | Tester automatiquement les IDOR — rejoue les requêtes avec un autre token et compare |
+| **Autorize** | Tester automatiquement les IDOR : rejoue les requêtes avec un autre token et compare |
 | **ActiveScan++** | Améliore le scanner actif avec des détections supplémentaires |
 | **Param Miner** | Découvre des paramètres cachés dans les requêtes (headers, cookies, GET params) |
-| **Turbo Intruder** | Intruder ultra-rapide basé sur Python — contourne le bridage de la version Community |
+| **Turbo Intruder** | Intruder ultra-rapide basé sur Python : contourne le bridage de la version Community |
 | **Logger++** | Journalisation avancée de tout le trafic avec filtres puissants |
 | **Upload Scanner** | Teste les vulnérabilités d'upload de fichiers |
 | **Hackvertor** | Encodage/décodage avancé directement dans les requêtes |
@@ -947,7 +947,7 @@ Burp → Extender → Options → Python Environment → sélectionner jython-st
 
 Voici la séquence que j'applique sur un lab ou une cible autorisée.
 
-### Phase 1 — Reconnaissance passive avec Burp
+### Phase 1 : Reconnaissance passive avec Burp
 
 ```
 1. Ouvrir Burp, activer le proxy dans Firefox
@@ -958,7 +958,7 @@ Voici la séquence que j'applique sur un lab ou une cible autorisée.
 5. Burp → Target → Scope → définir le scope sur le domaine cible
 ```
 
-### Phase 2 — Analyse de la surface d'attaque
+### Phase 2:  Analyse de la surface d'attaque
 
 ```
 Burp → Proxy → HTTP History → filtrer "In-scope only" + "Parameterized requests"
@@ -974,7 +974,7 @@ Je cherche :
 → Réponses 500 déjà présentes → quelque chose plante déjà
 ```
 
-### Phase 3 — Tests manuels dans Repeater
+### Phase 3:  Tests manuels dans Repeater
 
 ```
 Pour chaque endpoint intéressant :
@@ -989,7 +989,7 @@ Pour chaque endpoint intéressant :
 4. Itérer sur ce qui réagit de manière inhabituelle
 ```
 
-### Phase 4 — Tests automatisés ciblés avec Intruder
+### Phase 4 : Tests automatisés ciblés avec Intruder
 
 ```
 Pour les endpoints qui réagissent :
@@ -999,7 +999,7 @@ Pour les endpoints qui réagissent :
 → Fuzzing de paramètres si Param Miner a détecté des params cachés
 ```
 
-### Phase 5 — Documentation
+### Phase 5 : Documentation
 
 ```
 Pour chaque vulnérabilité trouvée :
@@ -1060,11 +1060,11 @@ Checks rapides sur n'importe quelle requête POST :
 
 ## Références
 
-* [PortSwigger Web Security Academy](https://portswigger.net/web-security) — Labs gratuits, les meilleurs
+* [PortSwigger Web Security Academy](https://portswigger.net/web-security) : Labs gratuits, les meilleurs
 * [Burp Suite Documentation officielle](https://portswigger.net/burp/documentation)
-* [TryHackMe — Burp Suite room](https://tryhackme.com/module/learn-burp-suite)
-* [HackTricks — Burp](https://book.hacktricks.xyz/pentesting-web/burp-suite)
-* [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) — Listes de payloads par type de vulnérabilité
-* [SecLists](https://github.com/danielmiessler/SecLists) — Wordlists pour Intruder et fuzzing
+* [TryHackMe :  Burp Suite room](https://tryhackme.com/module/learn-burp-suite)
+* [HackTricks Burp](https://book.hacktricks.xyz/pentesting-web/burp-suite)
+* [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) Listes de payloads par type de vulnérabilité
+* [SecLists](https://github.com/danielmiessler/SecLists) Wordlists pour Intruder et fuzzing
 
 ---
