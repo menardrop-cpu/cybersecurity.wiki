@@ -32,7 +32,7 @@
 
 ## 1. C'est quoi Burp Suite exactement ?
 
-Burp Suite est un **proxy HTTP interactif** — il se positionne entre mon navigateur et le serveur cible, et intercepte tout le trafic HTTP/HTTPS qui passe. C'est l'outil central du pentest web, développé par PortSwigger.
+Burp Suite est un **proxy HTTP interactif** : il se positionne entre mon navigateur et le serveur cible, et intercepte tout le trafic HTTP/HTTPS qui passe. C'est l'outil central du pentest web, développé par PortSwigger.
 
 L'idée de base est simple : au lieu de laisser le navigateur envoyer directement ses requêtes au serveur, Burp les attrape au vol, me les montre en clair, me laisse les modifier comme je veux, puis les transmet au serveur. La réponse du serveur passe aussi par Burp dans l'autre sens.
 
