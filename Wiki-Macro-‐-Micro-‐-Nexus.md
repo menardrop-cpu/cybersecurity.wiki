@@ -5,9 +5,13 @@
 
 ## Comment lire ce document
 
-Chaque notion est traitée en trois temps. La **Macro** la situe sur la carte globale (OSI, Kill Chain, surface d'attaque). La **Micro** dissèque sa mécanique en trois angles : théorie, détournement, faille. Le **Nexus** explicite l'imbrication avec ce qui précède et ce qui suit.
+Ce document est structuré selon un triptyque méthodologique strict permettant de lier la théorie à la réalité du terrain :
 
-L'enjeu du document est l'imbrication. Les notions individuelles sont des briques. Le sens vient de la chaîne qu'elles forment ensemble.
+Macro : Situe la notion sur la carte globale de la cyber (Modèle OSI, Cyber Kill Chain, MITRE ATT&CK) pour comprendre où et quand elle intervient.
+
+Micro : Dissèque l'anatomie technique de la brique à travers trois angles : sa théorie (le fonctionnement nominal), son détournement (l'usage offensif) et sa faille (la faiblesse conceptuelle sous-jacente).
+
+Nexus : Explicite les liaisons systémiques, en identifiant les dépendances en amont nécessaires pour comprendre la notion, et les tremplins en aval qu'elle rend possibles.
 
 ---
 
