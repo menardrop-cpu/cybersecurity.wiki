@@ -2,7 +2,6 @@
 
 Ce wiki constitue ma base de connaissances personnelle. Il centralise mes notes de cours, fiches de révision et mémos techniques rédigés dans le cadre de ma montée en compétences (formation Jedha). 
 
-*(Note : Pour consulter mes projets pratiques, scripts et configurations, veuillez vous référer aux répertoires du [dépôt principal](https://github.com/menardrop-cpu/cybersecurity)).*
 
 ---
 
@@ -21,8 +20,8 @@ La navigation détaillée s'effectue via le menu latéral (Sidebar). Les fiches 
 
 ## 📌 Accès rapide
 
-* 📑 **[Cheatsheet Master](https://github.com/menardrop-cpu/cybersecurity/wiki/Cheatsheet-Master)** — Commandes rapides, payloads et mémos opérationnels.
-* 🗺️ **[Cartographie Macro - Micro - Nexus](https://github.com/menardrop-cpu/cybersecurity/wiki/Wiki-Macro-%E2%80%90-Micro-%E2%80%90-Nexus)** — Modélisation des interconnexions de systèmes.
+* 📑 **[Cheatsheet Master](https://github.com/menardrop-cpu/cybersecurity/wiki/Cheatsheet-Master)**  : Commandes rapides, payloads et mémos opérationnels.
+* 🗺️ **[Cartographie Macro - Micro - Nexus](https://github.com/menardrop-cpu/cybersecurity/wiki/Wiki-Macro-%E2%80%90-Micro-%E2%80%90-Nexus)** : Modélisation des interconnexions de systèmes.
 
 ---
 
