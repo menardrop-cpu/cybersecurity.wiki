@@ -17,7 +17,7 @@ Bienvenue sur mon hub de R&D. Ce Wiki centralise l'ensemble de mes analyses tech
 
 ## 🕵️‍♂️ Focus : Division Investigation & OSINT
 
-> ⚠️ **Note Structuration :** Afin de garantir une granularité maximale et de ne pas surcharger ce référentiel général, l'intégralité des ressources pratiques d'investigation en sources ouvertes a été déportée vers une base de données dédiée.
+> ⚠️ **Note Structuration :** Afin de garantir une granularité maximale et de ne pas surcharger ce référentiel général, l'intégralité des ressources pratiques d'investigation en sources ouvertes a été déportée vers repository dédié.
 
 Pour consulter les modules complets d'investigation, clique sur le lien ci-dessous :
 
