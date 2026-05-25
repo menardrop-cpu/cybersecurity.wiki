@@ -1,6 +1,6 @@
 # 📑 Fiches de Synthèse 
 
-Ce wiki constitue ma base de connaissances personnelle. Il centralise mes notes de cours, fiches de révision et mémos techniques rédigés dans le cadre de ma montée en compétences (formation Jedha). 
+Ce wiki constitue ma base de connaissances personnelle. Il centralise mes notes de cours, fiches de révision et mémos techniques rédigés dans le cadre de ma formation.
 
 
 ---
