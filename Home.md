@@ -2,11 +2,11 @@
 
 Ce wiki constitue ma base de connaissances personnelle. Il centralise mes notes de cours, fiches de révision et mémos techniques rédigés dans le cadre de ma montée en compétences (formation Jedha). 
 
-*(Note : Pour consulter mes projets pratiques, scripts et configurations, veuillez vous référer aux répertoires du [dépôt principal](https://github.com/menardrop-cpu/cybersecurity)).*
+*(Note : Pour consulter mes projets pratiques, veuillez vous référer aux répertoires du [repo principal](https://github.com/menardrop-cpu/cybersecurity)).*
 
 ---
 
-## 🗂️ Index Thématique
+## 🗂️ Index
 
 La navigation détaillée s'effectue via le menu latéral (Sidebar). Les fiches sont classées selon les domaines suivants :
 
@@ -26,8 +26,8 @@ La navigation détaillée s'effectue via le menu latéral (Sidebar). Les fiches 
 
 ---
 
-## 🔍 Investigation en Sources Ouvertes (OSINT)
+## 🔍 Investigation en Sources Ouvertes
 
 L'OSINT nécessitant une veille et une mise à jour d'outils constante, mes notes d'investigation sont maintenues sur un référentiel totalement indépendant.
 
-🔗 **[Accéder au Wiki de la division OSINT](https://github.com/menardrop-cpu/osint/wiki)**
+🔗 **[Repository OSINT](https://github.com/menardrop-cpu/osint/wiki)**
