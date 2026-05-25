@@ -6,7 +6,7 @@ Ce wiki constitue ma base de connaissances personnelle. Il centralise mes notes 
 
 ---
 
-## 🗂️ Index Thématique
+## 🗂️ Index
 
 La navigation détaillée s'effectue via le menu latéral (Sidebar). Les fiches sont classées selon les domaines suivants :
 
@@ -19,14 +19,14 @@ La navigation détaillée s'effectue via le menu latéral (Sidebar). Les fiches 
 
 ---
 
-## 📌 Accès Rapide
+## 📌 Accès rapide
 
 * 📑 **[Cheatsheet Master](https://github.com/menardrop-cpu/cybersecurity/wiki/Cheatsheet-Master)** — Commandes rapides, payloads et mémos opérationnels.
 * 🗺️ **[Cartographie Macro - Micro - Nexus](https://github.com/menardrop-cpu/cybersecurity/wiki/Wiki-Macro-%E2%80%90-Micro-%E2%80%90-Nexus)** — Modélisation des interconnexions de systèmes.
 
 ---
 
-## 🔍 Investigation en Sources Ouvertes (OSINT)
+## 🔍 Investigation en Sources Ouvertes
 
 L'OSINT nécessitant une veille et une mise à jour d'outils constante, mes notes d'investigation sont maintenues sur un référentiel totalement indépendant.
 
