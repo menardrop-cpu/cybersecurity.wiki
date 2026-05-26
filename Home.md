@@ -21,8 +21,8 @@ La navigation détaillée s'effectue via le menu latéral (Sidebar). Les fiches 
 
 ## 📌 Accès Rapide
 
-* 📑 **[Cheatsheet Master](https://github.com/menardrop-cpu/cybersecurity/wiki/Cheatsheet-Master)** — Commandes rapides, payloads et mémos opérationnels.
-* 🔧 [Les outils de la cybersécurité](https://github.com/menardrop-cpu/cybersecurity/wiki/Outils) 
+* 📑 **[Cheatsheet Master](https://github.com/menardrop-cpu/cybersecurity/wiki/Cheatsheet-Master)** : Commandes rapides, payloads et mémos opérationnels.
+* 🔧 [Les outils de la cybersécurité](https://github.com/menardrop-cpu/cybersecurity/wiki/Outils) : Tous les outils expliqués et détaillés au quotidien en cybersécurité 
 
 ---
 
