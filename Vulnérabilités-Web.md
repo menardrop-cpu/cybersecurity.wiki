@@ -1,4 +1,4 @@
-# Les vulnérabilités web — Mon wiki personnel
+# Les vulnérabilités web
 
 **Module**: Web Security
 **Formation**: Jedha Cybersecurity Fullstack
@@ -10,6 +10,144 @@
 Comprendre comment une application web peut être attaquée est la base de tout travail en sécurité offensive et défensive. On ne peut pas défendre ce qu'on ne comprend pas attaquer. Ce module m'a permis de construire mes propres applications vulnérables en Flask, de les exploiter moi-même, et de comprendre comment les corriger.
 
 Les quatre vulnérabilités couvertes dans ce module sont parmi les plus répandues dans les applications web réelles. Elles apparaissent régulièrement dans les rapports de pentest et dans l'OWASP Top 10.
+
+<html><head></head><body><h1>Qu'est-ce qu'un Proxy?</h1>
+<p>Un proxy c'est un intermédiaire entre moi et internet. Au lieu de me connecter directement à un serveur, je passe par le proxy. Il reçoit ma requête, la transmet au serveur cible, récupère la réponse et me la renvoie.</p>
+<h2>Analogue simple</h2>
+<p>Imagine que j'envoie une lettre. Deux scénarios:</p>
+<p><strong>Sans proxy</strong>: Je mets mon adresse de retour, j'envoie directement au destinataire. Il sait qui je suis.</p>
+<p><strong>Avec proxy</strong>: Je donne la lettre à un intermédiaire. Lui met son adresse comme expéditeur, l'envoie au destinataire. Le destinataire croit que c'est l'intermédiaire qui écrit.</p>
+<h2>Comment ça marche techniquement</h2>
+<ol>
+<li>Je fais une requête HTTP vers google.com</li>
+<li>La requête part vers le proxy (pas vers google.com)</li>
+<li>Le proxy reçoit ma requête, la modifie si besoin (ajoute ses headers, change l'IP source)</li>
+<li>Le proxy envoie la requête à google.com</li>
+<li>Google répond au proxy</li>
+<li>Le proxy me renvoie la réponse</li>
+</ol>
+<p>Du point de vue de google.com: c'est le proxy qui demande, pas moi. Mon IP réelle est cachée.</p>
+<h2>Types de proxies</h2>
+<p><strong>Forward Proxy</strong>: Je l'utilise pour camoufler ma vraie IP. J'envoie mes requêtes à travers lui.</p>
+<p>Exemple: je veux rester anonyme sur internet / débloquer un site géo-bloqué / contourner un filtrage d'entreprise.</p>
+<p><strong>Reverse Proxy</strong>: Le serveur l'utilise pour camoufler sa vraie IP et distribuer les requêtes. Les clients parlent au proxy, pas au serveur direct.</p>
+<p>Exemple: Netflix utilise des reverse proxies (généralement nginx) pour accepter millions de requêtes et les distribuer à leurs serveurs internes. Je vois l'IP du proxy, pas du serveur Netflix.</p>
+<h2>Cas d'usage réels</h2>
+<p><strong>Anonymat</strong>: Je veux faire une action en ligne sans que ma vraie IP soit visible.</p>
+<p><strong>Déblocage géographique</strong>: Un site refuse ma région. Je passe par un proxy dans la région autorisée.</p>
+<p><strong>Filtrage d'entreprise</strong>: Mon ent filtre youtube.com. Un proxy me permet de contourner ça.</p>
+<p><strong>Load balancing</strong>: Un serveur reçoit 10 000 req/sec. Le reverse proxy les distribue à 10 serveurs en arrière.</p>
+<p><strong>Caching</strong>: Le proxy stocke les réponses en cache. Les requêtes suivantes sont plus rapides.</p>
+<p><strong>Sécurité</strong>: Le reverse proxy inspecte les requêtes, bloque les malveillantes avant qu'elles atteignent le serveur.</p>
+<h2>Ce qu'un proxy voit</h2>
+<p>Un forward proxy voit:</p>
+<ul>
+<li>Mon adresse IP source (pas de secret là)</li>
+<li>Mes headers HTTP</li>
+<li>Mes cookies</li>
+<li>Les URLs que je visite</li>
+<li>Le contenu de mes requêtes (si elles ne sont pas chiffrées)</li>
+</ul>
+<p>Donc un proxy peut logger tout ce que je fais. C'est pour ça qu'utiliser un VPN (qui chiffre tout) c'est plus sûr qu'un proxy basique.</p>
+<h2>Ce qu'un proxy ne voit pas (si HTTPS)</h2>
+<p>Si je me connecte en HTTPS (padlock vert):</p>
+<ul>
+<li>Le proxy voit que je me connecte à google.com (il voit le header Host)</li>
+<li>Mais il ne peut pas lire le contenu de ma requête ni de la réponse (c'est chiffré)</li>
+</ul>
+<p>C'est pour ça qu'un proxy entreprise qui veut filtrer HTTPS doit installer un certificat auto-signé sur mon ordi (man-in-the-middle légal).</p>
+<h2>Différence: Proxy vs VPN</h2>
+
+  | Proxy | VPN
+-- | -- | --
+Chiffrement | Non (sauf si explicite) | Oui, tout
+Anonymat | Partiel | Total
+Protection données | Faible | Forte
+Vitesse | Rapide | Moins rapide
+Usage | Déblocage sites, caching | Anonymat total, sécurité
+
+
+<h2>Cas en cybersécurité</h2>
+<p><strong>Pentest</strong>: Je veux analyzer les requêtes HTTP d'une appli. Je configure mon ordi pour envoyer tout via Burp Suite (proxy local). Je capture, je modifie, j'envoie. C'est le meilleur outil pour trouver les vulnérabilités web.</p>
+<p><strong>Attaque MITM</strong>: Je positionne mon ordi comme proxy sur le réseau. Je capture le trafic non-chiffré des autres. C'est une attaque active.</p>
+<p><strong>Logging</strong>: Un SOC déploie un proxy sur le réseau pour logger tout le trafic sortant. Ça permet de détecter si quelqu'un envoie des données sensibles dehors.</p>
+<h2>Le point clef</h2>
+<p>Un proxy c'est un point de contrôle. Quelque chose qui voit passer les données et peut:</p>
+<ul>
+<li>Les logger</li>
+<li>Les modifier</li>
+<li>Les bloquer</li>
+<li>Les router vers ailleurs</li>
+</ul>
+<p>C'est pour ça que c'est crucial en cyber: un proxy bien placé c'est un super pouvoir de visibilité et de contrôle.</p></body></html><html><head></head><body><h1>Qu'est-ce qu'un Proxy?</h1>
+<p>Un proxy c'est un intermédiaire entre moi et internet. Au lieu de me connecter directement à un serveur, je passe par le proxy. Il reçoit ma requête, la transmet au serveur cible, récupère la réponse et me la renvoie.</p>
+<h2>Analogue simple</h2>
+<p>Imagine que j'envoie une lettre. Deux scénarios:</p>
+<p><strong>Sans proxy</strong>: Je mets mon adresse de retour, j'envoie directement au destinataire. Il sait qui je suis.</p>
+<p><strong>Avec proxy</strong>: Je donne la lettre à un intermédiaire. Lui met son adresse comme expéditeur, l'envoie au destinataire. Le destinataire croit que c'est l'intermédiaire qui écrit.</p>
+<h2>Comment ça marche techniquement</h2>
+<ol>
+<li>Je fais une requête HTTP vers google.com</li>
+<li>La requête part vers le proxy (pas vers google.com)</li>
+<li>Le proxy reçoit ma requête, la modifie si besoin (ajoute ses headers, change l'IP source)</li>
+<li>Le proxy envoie la requête à google.com</li>
+<li>Google répond au proxy</li>
+<li>Le proxy me renvoie la réponse</li>
+</ol>
+<p>Du point de vue de google.com: c'est le proxy qui demande, pas moi. Mon IP réelle est cachée.</p>
+<h2>Types de proxies</h2>
+<p><strong>Forward Proxy</strong>: Je l'utilise pour camoufler ma vraie IP. J'envoie mes requêtes à travers lui.</p>
+<p>Exemple: je veux rester anonyme sur internet / débloquer un site géo-bloqué / contourner un filtrage d'entreprise.</p>
+<p><strong>Reverse Proxy</strong>: Le serveur l'utilise pour camoufler sa vraie IP et distribuer les requêtes. Les clients parlent au proxy, pas au serveur direct.</p>
+<p>Exemple: Netflix utilise des reverse proxies (généralement nginx) pour accepter millions de requêtes et les distribuer à leurs serveurs internes. Je vois l'IP du proxy, pas du serveur Netflix.</p>
+<h2>Cas d'usage réels</h2>
+<p><strong>Anonymat</strong>: Je veux faire une action en ligne sans que ma vraie IP soit visible.</p>
+<p><strong>Déblocage géographique</strong>: Un site refuse ma région. Je passe par un proxy dans la région autorisée.</p>
+<p><strong>Filtrage d'entreprise</strong>: Mon ent filtre youtube.com. Un proxy me permet de contourner ça.</p>
+<p><strong>Load balancing</strong>: Un serveur reçoit 10 000 req/sec. Le reverse proxy les distribue à 10 serveurs en arrière.</p>
+<p><strong>Caching</strong>: Le proxy stocke les réponses en cache. Les requêtes suivantes sont plus rapides.</p>
+<p><strong>Sécurité</strong>: Le reverse proxy inspecte les requêtes, bloque les malveillantes avant qu'elles atteignent le serveur.</p>
+<h2>Ce qu'un proxy voit</h2>
+<p>Un forward proxy voit:</p>
+<ul>
+<li>Mon adresse IP source (pas de secret là)</li>
+<li>Mes headers HTTP</li>
+<li>Mes cookies</li>
+<li>Les URLs que je visite</li>
+<li>Le contenu de mes requêtes (si elles ne sont pas chiffrées)</li>
+</ul>
+<p>Donc un proxy peut logger tout ce que je fais. C'est pour ça qu'utiliser un VPN (qui chiffre tout) c'est plus sûr qu'un proxy basique.</p>
+<h2>Ce qu'un proxy ne voit pas (si HTTPS)</h2>
+<p>Si je me connecte en HTTPS (padlock vert):</p>
+<ul>
+<li>Le proxy voit que je me connecte à google.com (il voit le header Host)</li>
+<li>Mais il ne peut pas lire le contenu de ma requête ni de la réponse (c'est chiffré)</li>
+</ul>
+<p>C'est pour ça qu'un proxy entreprise qui veut filtrer HTTPS doit installer un certificat auto-signé sur mon ordi (man-in-the-middle légal).</p>
+<h2>Différence: Proxy vs VPN</h2>
+
+  | Proxy | VPN
+-- | -- | --
+Chiffrement | Non (sauf si explicite) | Oui, tout
+Anonymat | Partiel | Total
+Protection données | Faible | Forte
+Vitesse | Rapide | Moins rapide
+Usage | Déblocage sites, caching | Anonymat total, sécurité
+
+
+<h2>Cas en cybersécurité</h2>
+<p><strong>Pentest</strong>: Je veux analyzer les requêtes HTTP d'une appli. Je configure mon ordi pour envoyer tout via Burp Suite (proxy local). Je capture, je modifie, j'envoie. C'est le meilleur outil pour trouver les vulnérabilités web.</p>
+<p><strong>Attaque MITM</strong>: Je positionne mon ordi comme proxy sur le réseau. Je capture le trafic non-chiffré des autres. C'est une attaque active.</p>
+<p><strong>Logging</strong>: Un SOC déploie un proxy sur le réseau pour logger tout le trafic sortant. Ça permet de détecter si quelqu'un envoie des données sensibles dehors.</p>
+<h2>Le point clef</h2>
+<p>Un proxy c'est un point de contrôle. Quelque chose qui voit passer les données et peut:</p>
+<ul>
+<li>Les logger</li>
+<li>Les modifier</li>
+<li>Les bloquer</li>
+<li>Les router vers ailleurs</li>
+</ul>
+<p>C'est pour ça que c'est crucial en cyber: un proxy bien placé c'est un super pouvoir de visibilité et de contrôle.</p></body></html>
 
 ---
 
@@ -26,7 +164,6 @@ Les quatre vulnérabilités couvertes dans ce module sont parmi les plus répand
 
 # 1. Burp Suite: mon proxy d'interception
 
-## Ce que j'ai compris
 
 Burp Suite est l'outil central du pentesteur web. C'est un **proxy intercepteur**: il se place entre mon navigateur et l'application cible et me donne un contrôle total sur chaque requête HTTP qui passe.
 
