@@ -22,7 +22,7 @@ La navigation détaillée s'effectue via le menu latéral (Sidebar). Les fiches 
 ## 📌 Accès Rapide
 
 * 📑 **[Cheatsheet Master](https://github.com/menardrop-cpu/cybersecurity/wiki/Cheatsheet-Master)** — Commandes rapides, payloads et mémos opérationnels.
-* 🗺️ **[Cartographie Macro - Micro - Nexus](https://github.com/menardrop-cpu/cybersecurity/wiki/Wiki-Macro-%E2%80%90-Micro-%E2%80%90-Nexus)** — Modélisation des interconnexions de systèmes.
+* 🔧 [Les outils de la cybersécurité](https://github.com/menardrop-cpu/cybersecurity/wiki/Outils) 
 
 ---
 
