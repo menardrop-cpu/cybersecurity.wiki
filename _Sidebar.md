@@ -47,3 +47,4 @@
 
 ### 🛠️ Fiches de Synthèse
 * 📑 [Cheatsheet Master](https://github.com/menardrop-cpu/cybersecurity/wiki/Cheatsheet-Master)
+* 🗺️ [Stratégie cyber](https://github.com/menardrop-cpu/cybersecurity/wiki/Strategie-cyber)
