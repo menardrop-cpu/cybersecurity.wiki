@@ -1,4 +1,4 @@
-<html><head></head><body><h1>Wiki Linux — Commandes, Concepts et Répertoires Système</h1>
+<html><head></head><body><h1>Wiki Linux  Commandes, Concepts et Répertoires Système</h1>
 <blockquote>
 <p>Un guide de référence complet sur Linux. Ce wiki couvre toutes les commandes essentielles, les concepts fondamentaux et l'organisation du système de fichiers. Destiné à être consulté régulièrement et enrichi au fur et à mesure de la progression.</p>
 </blockquote>
