@@ -9,11 +9,6 @@
 * 📄 [Scripts Python appliqués à la Sécurité](https://github.com/menardrop-cpu/cybersecurity/wiki/Script-Python-pour-la-s%C3%A9curit%C3%A9)
 * 🔠 [HTML/CSS](https://github.com/menardrop-cpu/cybersecurity/wiki/HTLML-CSS)
 * 💻 [Système d'exploitation](https://github.com/menardrop-cpu/cybersecurity/wiki/Syst%C3%A8me-d'exploitation)
-(<html><head></head><body><h1>Systèmes d'Exploitation / Fondamentaux et Sécurité</h1>
-<blockquote>
-<p>Mes notes sur les systèmes d'exploitation : comment ils fonctionnent en interne et l'impact sécurité de chaque mécanisme.
-Couvre Linux et Windows. Objectif : comprendre l'OS au niveau qui me permet d'attaquer ou de défendre intelligemment.</p>
-</blockquote>
 <hr>
 <h2>Table des matières</h2>
 <ol>
