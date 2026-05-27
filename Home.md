@@ -1,14 +1,12 @@
 # 📑 Fiches de Synthèse & Mémos Techniques
 
-Ce wiki constitue ma base de connaissances personnelle. Il centralise mes notes de cours, fiches de révision et mémos techniques rédigés dans le cadre de ma montée en compétences (formation Jedha). 
+Ce wiki constitue ma base de connaissances personnelle. Il centralise mes notes de cours, fiches de révision et mémos techniques rédigés dans le cadre de ma montée en compétences (Jedha). 
 
-*(Note : Pour consulter mes projets pratiques, veuillez vous référer aux répertoires du [repo principal](https://github.com/menardrop-cpu/cybersecurity)).*
+*(Note : Pour consulter mes projets pratiques : [repo principal](https://github.com/menardrop-cpu/cybersecurity)).*
 
 ---
 
 ## 🗂️ Index
-
-La navigation détaillée s'effectue via le menu latéral (Sidebar). Les fiches sont classées selon les domaines suivants :
 
 | Domaine d'étude | Thématiques abordées |
 | :--- | :--- |
