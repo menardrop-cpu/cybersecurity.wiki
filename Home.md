@@ -2,6 +2,7 @@
 
 
 📁 **Projets pratiques et labs** : [Repository principal](https://github.com/menardrop-cpu/cybersecurity)
+
 🔍 **Notes OSINT** (référentiel indépendant, veille continue) : [Repository OSINT](https://github.com/menardrop-cpu/osint)
 
 ---
