@@ -25,14 +25,5 @@
 | 📊 **GRC & Intel** | MITRE ATT&CK, APT, Threat Intel, OSINT |
 | ☁️ **Cloud** | AWS IAM, VPC, Security Monitoring |
 
-*L'index complet est dans la **sidebar** (colonne de gauche).*
 
----
-
-## 🔗 Autres ressources
-
-| Ressource | Description |
-|-----------|-------------|
-| 💻 **[Projets pratiques](https://github.com/menardrop-cpu/cybersecurity)** | Labs, CTF, exploits, cas d'étude |
-| 🔍 **[Notes OSINT](https://github.com/menardrop-cpu/osint)** | Veille continue, outils, sources |
 
