@@ -1,11 +1,3 @@
-### 📌 Accès rapide
-* 📚 [Commandes & Astuces](Commandes-Astuces-Cybersécurité)
-* 📑 [Cheatsheet Master](Cheatsheet-Master)
-* 🏛️ [Fondamentaux](Fondamentaux-Cybersécurité)
-* 🌐 [Ressources +40](Ressources-Cyber)
-
----
-
 ### 🛠️ 01. Fondations & Outils
 
 * 🐍 [Python Basic](Python-Basic)
@@ -74,8 +66,4 @@
 
 ---
 
-### 🔗 Repos associés
-
-* [💻 Projets pratiques](https://github.com/menardrop-cpu/cybersecurity)
-* [🔍 Notes OSINT](https://github.com/menardrop-cpu/osint)
 
