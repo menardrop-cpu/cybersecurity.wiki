@@ -2,14 +2,6 @@
 
 ---
 
-### 📌 Accès rapide
-* 📚 [Commandes & Astuces](Commandes-Astuces-Cybersécurité)
-* 📑 [Cheatsheet Master](Cheatsheet-Master)
-* 🏛️ [Fondamentaux](Fondamentaux-Cybersécurité)
-* 🌐 [Ressources +40](Ressources-Cyber)
-
----
-
 ### 🛠️ 01. Fondations & Outils
 
 * 🐍 [Python Basic](Python-Basic)
