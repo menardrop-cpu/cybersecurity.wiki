@@ -1,8 +1,9 @@
 ### 🛠️ 01. Fondations & Outils
 
 * 🐍 [Python Basic](Python-Basic)
-* 🐚 [Bash — Manipulation](Bash)
+* 🐚 [Bash |Manipulation](Bash)
 * 🐚 [Bash avancé](Bash-avancé)
+* 🐈‍⬛ [Git | Version Control](Version Control & Collaboration)
 * 📄 [Scripts Python](Script-Python-pour-la-sécurité)
 * 🔠 [HTML / CSS](HTML-CSS)
 * 💻 [Système d'exploitation](Système-d'exploitation)
