@@ -10,7 +10,7 @@
 |------|-------------|
 | 📚 **[Commandes rapides & Astuces](Commandes-Astuces-Cybersécurité)** | One-liners, payloads, PrivEsc, raccourcis Mac |
 | 📑 **[Cheatsheet Master](Cheatsheet-Master)** | Référence condensée pour CTF et pentest |
-| 🏛️ **[Fondamentaux Cybersécurité](Fondamentaux-Cybersécurité)** | Cryptographie, IAM, DFIR, OWASP — synthèse complète |
+| 🏛️ **[Fondamentaux Cybersécurité](Fondamentaux-Cybersécurité)** | Cryptographie, IAM, DFIR, OWASP | Synthèse complète |
 | 🌐 **[Ressources & Références](Ressources-Cyber)** | +40 ressources (GTFOBins, MITRE, Burp, HackTricks...) |
 
 ---
