@@ -1,6 +1,6 @@
-# 📑 Fiches de Synthèse & Mémos Techniques
+# Home wiki * du repository *Cyberseucirty*
 
-Ce wiki constitue ma base de connaissances personnelle. Il centralise mes notes de cours, fiches de révision et mémos techniques rédigés dans le cadre de ma montée en compétences (Jedha). 
+Ce wiki constitue ma base de connaissances personnelle. Il centralise mes notes de cours, fiches de révision et mémos techniques rédigés dans le cadre de mon cursus Jedha
 
 *(Note : Pour consulter mes projets pratiques : [repo principal](https://github.com/menardrop-cpu/cybersecurity)).*
 
