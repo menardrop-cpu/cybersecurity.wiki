@@ -1,4 +1,8 @@
-## 🛡️ Wiki Cybersécurité
+### 📌 Accès rapide
+* 📚 [Commandes & Astuces](Commandes-Astuces-Cybersécurité)
+* 📑 [Cheatsheet Master](Cheatsheet-Master)
+* 🏛️ [Fondamentaux](Fondamentaux-Cybersécurité)
+* 🌐 [Ressources +40](Ressources-Cyber)
 
 ---
 
@@ -22,7 +26,7 @@
 * 🌐 [Architecture Durcie (SNG3)](Réseau-Impénétrable-guide-SNG3)
 * 📧 [Sécurité Mails](Sécurité-des-mails)
 * 🐋 [Docker](Docker)
-* 🔄 [CI/CD](CI-CD-:-Déploiement-continu)
+* 🔄 [CI/CD Déploiement](CI-CD-Déploiement-continu)
 * 🏗️ [Sécurité Infra](Sécurité-des-infrastructures)
 
 ---
@@ -69,4 +73,9 @@
 * 🏛️ [Fondamentaux complets](Fondamentaux-Cybersécurité)
 
 ---
+
+### 🔗 Repos associés
+
+* [💻 Projets pratiques](https://github.com/menardrop-cpu/cybersecurity)
+* [🔍 Notes OSINT](https://github.com/menardrop-cpu/osint)
 
