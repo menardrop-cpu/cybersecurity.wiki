@@ -2,7 +2,7 @@
 
 ***
 
-### 📁 01. Fondations & Outils
+### 📁 01. Fondamentaux
 * 🏛️ [Fondamentaux cybersécurité](https://github.com/menardrop-cpu/cybersecurity/wiki/Fondamentaux-cyber)
 * 🐍 [Python Basic : Syntaxe & Automatisation](https://github.com/menardrop-cpu/cybersecurity/wiki/Python-Basic)
 * 🐚 [Bash : Manipulation de flux](https://github.com/menardrop-cpu/cybersecurity/wiki/Bash)
