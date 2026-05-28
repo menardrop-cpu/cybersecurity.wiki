@@ -50,6 +50,7 @@
 
 * ☁️ [Cloud & IAM — AWS Fondamentaux](https://github.com/menardrop-cpu/cybersecurity/wiki/Cloud-IAM)
 * 🌐 [VPC & Sécurité Réseau AWS](https://github.com/menardrop-cpu/cybersecurity/wiki/VPC-Network-Security)
+* 🛡️ [AWS Security Monitoring & Compliance](wiki/AWS-Security-Monitoring)
 
 ***
 
