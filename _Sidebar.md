@@ -1,72 +1,60 @@
 ### 🛠️ 01. Fondations & Outils
-
-* 🐍 [Python Basic](Python-Basic)
-* 🐚 [Bash |Manipulation](Bash)
-* 🐚 [Bash avancé](Bash-avancé)
-* 🔐 [Cryptographie](Cryptographie)
-* 🐈‍⬛ [Git | Version Control](Version-Control-&-Collaboration)
-* 📄 [Scripts Python](Script-Python-pour-la-sécurité)
-* 🔠 [HTML / CSS](HTML-CSS)
-* 💻 [Système d'exploitation](Système-d'exploitation)
+* 🔐 [Cryptographie](https://github.com/menardrop-cpu/cybersecurity/wiki/Cryptographie)
+* 🐍 [Python Basic](https://github.com/menardrop-cpu/cybersecurity/wiki/Python-Basic)
+* 📄 [Scripts Python Sécurité](https://github.com/menardrop-cpu/cybersecurity/wiki/Script-Python-pour-la-s%C3%A9curit%C3%A9)
+* 🐚 [Bash](https://github.com/menardrop-cpu/cybersecurity/wiki/Bash)
+* 🐚 [Bash Avancé](https://github.com/menardrop-cpu/cybersecurity/wiki/Bash-avanc%C3%A9)
+* 🔀 [Git & Version Control](https://github.com/menardrop-cpu/cybersecurity/wiki/Version-Control-&-Collaboration)
+* 🔠 [HTML / CSS](https://github.com/menardrop-cpu/cybersecurity/wiki/HTLML-CSS)
+* 💻 [Système d'exploitation](https://github.com/menardrop-cpu/cybersecurity/wiki/Syst%C3%A8me-d'exploitation)
 
 ---
 
 ### 🌐 02. Infrastructure & Réseau
-
-* 🌐 [Modèle OSI](OSI)
-* 🔌 [Ports Réseau](Port)
-* 🌐 [HTTP & Headers](HTTP)
-* 🛡️ [Renforcement Réseau](Renforcement-Réseau)
-* 🌐 [Architecture Durcie (SNG3)](Réseau-Impénétrable-guide-SNG3)
-* 📧 [Sécurité Mails](Sécurité-des-mails)
-* 🐋 [Docker](Docker)
-* 🔄 [CI/CD Déploiement](CI-CD-Déploiement-continu)
-* 🏗️ [Sécurité Infra](Sécurité-des-infrastructures)
+* 🌐 [Modèle OSI](https://github.com/menardrop-cpu/cybersecurity/wiki/OSI)
+* 🔌 [Ports Réseau](https://github.com/menardrop-cpu/cybersecurity/wiki/Port)
+* 🌐 [HTTP & Headers](https://github.com/menardrop-cpu/cybersecurity/wiki/HTTP)
+* 📧 [Sécurité des Mails](https://github.com/menardrop-cpu/cybersecurity/wiki/S%C3%A9curit%C3%A9-des-mails)
+* 🛡️ [Renforcement Réseau](https://github.com/menardrop-cpu/cybersecurity/wiki/Renforcement-R%C3%A9seau)
+* 🌐 [Architecture Durcie SNG3](https://github.com/menardrop-cpu/cybersecurity/wiki/R%C3%A9seau-Imp%C3%A9n%C3%A9trable-guide-SNG3)
+* 🏗️ [Sécurité des Infra](https://github.com/menardrop-cpu/cybersecurity/wiki/S%C3%A9curit%C3%A9-des-infrastructures)
+* 🐋 [Docker](https://github.com/menardrop-cpu/cybersecurity/wiki/Docker)
+* 🔄 [CI/CD](https://github.com/menardrop-cpu/cybersecurity/wiki/CI-CD-:-D%C3%A9ploiment-continu)
 
 ---
 
 ### ⚔️ 03. Sécurité Offensive
-
-* 🎯 [CTF & Reconnaissance](Capture-The-Flag-Guide)
-* 🛡️ [Burp Suite](BURP)
-* 🪲 [OWASP Top 10](Vulnérabilités-Web)
-* 🗄️ [SQL Injections](Base-de-données)
-* 🪟 [Authentification Web](Authentification-Web)
-* 🔓 [PrivEsc (SUID)](Exploitation-de-permission)
-* ⏳ [Crontabs](Exploitation-de-tâches-automatisées)
-* ⚙️ [Kernel Exploits](Exploitation-du-noyau)
-* 🕸️ [Protocoles Routage](Exploitation-Réseau)
+* 🎯 [CTF & Reconnaissance](https://github.com/menardrop-cpu/cybersecurity/wiki/Capture-The-Flag-Guide)
+* 🛡️ [Burp Suite](https://github.com/menardrop-cpu/cybersecurity/wiki/BURP)
+* 🪲 [OWASP Top 10](https://github.com/menardrop-cpu/cybersecurity/wiki/Vuln%C3%A9rabilit%C3%A9s-Web)
+* 🗄️ [SQL & Injections](https://github.com/menardrop-cpu/cybersecurity/wiki/Base-de-donn%C3%A9es)
+* 🪟 [Authentification Web](https://github.com/menardrop-cpu/cybersecurity/wiki/Authentification-Web)
+* 🔓 [PrivEsc SUID/GUID](https://github.com/menardrop-cpu/cybersecurity/wiki/Exploitation-de-permission)
+* ⏳ [Crontabs](https://github.com/menardrop-cpu/cybersecurity/wiki/Exploitation-de-t%C3%A2ches-automatis%C3%A9es)
+* ⚙️ [Kernel Exploits](https://github.com/menardrop-cpu/cybersecurity/wiki/Exploitation-du-noyau)
+* 🕸️ [Exploitation Réseau](https://github.com/menardrop-cpu/cybersecurity/wiki/Exploitation-R%C3%A9seau)
 
 ---
 
 ### 📊 04. GRC, Audit & Intel
-
-* 📊 [MITRE ATT&CK](MITRE)
-* 🥷 [APT Étatiques](Advanced-Persistent-Threat)
-* 👁️ [OpenCTI](OPEN-CTI)
-* 🕵️ [OSINT](OSINT)
-* 🗺️ [Cartographie Macro/Micro/Nexus](Wiki-Macro-‐-Micro-‐-Nexus)
-* 🎭 [Social Engineering](Social-Engineering) 
+* 📊 [MITRE ATT&CK](https://github.com/menardrop-cpu/cybersecurity/wiki/MITRE)
+* 🥷 [APT Étatiques](https://github.com/menardrop-cpu/cybersecurity/wiki/Advanced-Persistent-Threat)
+* 🎭 [Social Engineering](https://github.com/menardrop-cpu/cybersecurity/wiki/Social-Engineering)
+* 👁️ [OpenCTI](https://github.com/menardrop-cpu/cybersecurity/wiki/OPEN-CTI)
+* 🕵️ [OSINT](https://github.com/menardrop-cpu/cybersecurity/wiki/OSINT)
+* 🗺️ [Macro / Micro / Nexus](https://github.com/menardrop-cpu/cybersecurity/wiki/Wiki-Macro-%E2%80%90-Micro-%E2%80%90-Nexus)
 
 ---
 
 ### ☁️ 05. Cloud Security
-
-* ☁️ [Cloud & IAM](Cloud-IAM)
-* 🌐 [VPC & Réseau](VPC-Network-Security)
-* 🛡️ [Monitoring & Compliance](AWS-Security-Monitoring)
-
----
-
-### 🛠️ Fiches de Synthèse
-
-* 📚 [Commandes rapides](Commandes-Astuces-Cybersécurité)
-* 📑 [Cheatsheet Master](Cheatsheet-Master)
-* 🗺️ [Stratégie cyber](Strategie-cyber)
-* 🔧 [Outils](Outils)
-* 🌐 [Ressources](Ressources-Cyber)
-* 🏛️ [Fondamentaux complets](Fondamentaux-Cybersécurité)
+* ☁️ [Cloud & IAM](https://github.com/menardrop-cpu/cybersecurity/wiki/Cloud-IAM)
+* 🌐 [VPC & Réseau](https://github.com/menardrop-cpu/cybersecurity/wiki/VPC-Network-Security)
+* 🛡️ [Monitoring & Compliance](https://github.com/menardrop-cpu/cybersecurity/wiki/AWS-Security-Monitoring)
 
 ---
 
+### 🧪 Labs & Projets
+* 🐳 [Writeup Flask Docker](https://github.com/menardrop-cpu/cybersecurity/wiki/Writeup-Flask-Docker)
 
+---
+*Jedha Bootcamp | RNCP Niveau 6*
