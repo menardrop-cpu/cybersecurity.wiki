@@ -3,6 +3,7 @@
 * 🐍 [Python Basic](Python-Basic)
 * 🐚 [Bash |Manipulation](Bash)
 * 🐚 [Bash avancé](Bash-avancé)
+* 🔐 [Cryptographie](Cryptographie)
 * 🐈‍⬛ [Git | Version Control](Version-Control-&-Collaboration)
 * 📄 [Scripts Python](Script-Python-pour-la-sécurité)
 * 🔠 [HTML / CSS](HTML-CSS)
