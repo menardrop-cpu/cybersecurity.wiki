@@ -24,7 +24,6 @@
 | 📊 **GRC & Intel** | MITRE ATT&CK, APT, Threat Intel, OSINT |
 | ☁️ **Cloud** | AWS IAM, VPC, Security Monitoring |
 
-*L'index complet est dans la **sidebar** (colonne de gauche).*
 
 ---
 
