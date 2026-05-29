@@ -37,6 +37,8 @@
 ---
 
 ### 📊 04. GRC, Audit & Intel
+
+* 📋 [Lecture & Analyse de Logs](Lecture-Logs)
 * 📊 [MITRE ATT&CK](https://github.com/menardrop-cpu/cybersecurity/wiki/MITRE)
 * 🥷 [Advanced Persistent Threat](https://github.com/menardrop-cpu/cybersecurity/wiki/Advanced-Persistent-Threat)
 * 🎭 [Social Engineering](https://github.com/menardrop-cpu/cybersecurity/wiki/Social-Engineering)
