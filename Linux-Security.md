@@ -1,4 +1,4 @@
-# Wiki Linux — Architecture, Sécurité & Forensics
+# Wiki Linux | Architecture, Sécurité & Forensics
 
 > Linux est le système d'exploitation dominant des serveurs, du cloud, et des infrastructures critiques. Comprendre son architecture de sécurité est fondamental pour le pentest, l'audit, le hardening, et la réponse à incident.
 
