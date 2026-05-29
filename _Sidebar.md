@@ -57,9 +57,9 @@
 
 ---
 ### 💻 06. Systèmes d'exploitation
-* 🐧 [Linux — Architecture, Sécurité & Forensics](Linux-Security)
-* 🪟 [Windows — Architecture, Sécurité & Forensics](Windows-Security)
-* 🍎 [macOS — Architecture, Sécurité & Forensics](https://github.com/menardrop-cpu/cybersecurity/wiki/Apple-Fundamentals)
+* 🐧 [Linux | Architecture, Sécurité & Forensics](Linux-Security)
+* 🪟 [Windows | Architecture, Sécurité & Forensics](Windows-Security)
+* 🍎 [macOS | Architecture, Sécurité & Forensics](https://github.com/menardrop-cpu/cybersecurity/wiki/Apple-Fundamentals)
 
 ---
 
