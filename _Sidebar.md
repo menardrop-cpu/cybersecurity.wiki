@@ -46,6 +46,7 @@
 * 👁️ [OpenCTI](https://github.com/menardrop-cpu/cybersecurity/wiki/OPEN-CTI)
 * 🕵️ [OSINT](https://github.com/menardrop-cpu/cybersecurity/wiki/OSINT)
 * 🗺️ [Macro / Micro / Nexus](https://github.com/menardrop-cpu/cybersecurity/wiki/Wiki-Macro-%E2%80%90-Micro-%E2%80%90-Nexus)
+* 🤖 [IA & Cybersécurité](IA-Cybersecurite)
 
 ---
 
