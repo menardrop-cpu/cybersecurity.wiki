@@ -38,7 +38,7 @@
 
 ### 📊 04. GRC, Audit & Intel
 * 📊 [MITRE ATT&CK](https://github.com/menardrop-cpu/cybersecurity/wiki/MITRE)
-* 🥷 [APT Étatiques](https://github.com/menardrop-cpu/cybersecurity/wiki/Advanced-Persistent-Threat)
+* 🥷 [Advanced Persistent Threat](https://github.com/menardrop-cpu/cybersecurity/wiki/Advanced-Persistent-Threat)
 * 🎭 [Social Engineering](https://github.com/menardrop-cpu/cybersecurity/wiki/Social-Engineering)
 * 👁️ [OpenCTI](https://github.com/menardrop-cpu/cybersecurity/wiki/OPEN-CTI)
 * 🕵️ [OSINT](https://github.com/menardrop-cpu/cybersecurity/wiki/OSINT)
