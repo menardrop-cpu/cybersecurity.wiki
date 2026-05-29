@@ -1,7 +1,5 @@
 ### 🛠️ 01. Fondations & Outils
 
-* 🍏 [Apple Fundamentals](https://github.com/menardrop-cpu/cybersecurity/wiki/Apple-Fundamentals)
-* 🐧 [Linux | Sécurité & Forensics](Linux-Security)
 * 🔐 [Cryptographie](https://github.com/menardrop-cpu/cybersecurity/wiki/Cryptographie)
 * 🐍 [Python Basic](https://github.com/menardrop-cpu/cybersecurity/wiki/Python-Basic)
 * 📄 [Scripts Python Sécurité](https://github.com/menardrop-cpu/cybersecurity/wiki/Script-Python-pour-la-s%C3%A9curit%C3%A9)
@@ -55,6 +53,12 @@
 * ☁️ [Cloud & IAM](https://github.com/menardrop-cpu/cybersecurity/wiki/Cloud-IAM)
 * 🌐 [VPC & Réseau](https://github.com/menardrop-cpu/cybersecurity/wiki/VPC-Network-Security)
 * 🛡️ [Monitoring & Compliance](https://github.com/menardrop-cpu/cybersecurity/wiki/AWS-Security-Monitoring)
+
+---
+### 💻 06. Systèmes d'exploitation
+* 🐧 [Linux — Architecture, Sécurité & Forensics](Linux-Security)
+* 🪟 [Windows — Architecture, Sécurité & Forensics](Windows-Security)
+* 🍎 [macOS — Architecture, Sécurité & Forensics](https://github.com/menardrop-cpu/cybersecurity/wiki/Apple-Fundamentals)
 
 ---
 
