@@ -17,13 +17,19 @@
 
 ## 📂 5 domaines couverts
 
-| Domaine | Contenu |
-|---------|---------|
-| 🛠️ **Fondations** | Cryptographie, Python, Bash, Git, OS |
-| 🌐 **Infra & Réseau** | Protocoles, durcissement, Docker, CI/CD |
-| ⚔️ **Offensif** | CTF, OWASP, PrivEsc, web hacking |
-| 📊 **GRC & Intel** | MITRE ATT&CK, APT, Social Engineering, OSINT |
-| ☁️ **Cloud** | AWS IAM, VPC, Security Monitoring |
+
+Domaine | Contenu | Catégories
+-- | -- | --
+🛠️ Fondations & Outils | Cryptographie, Git, Basics| 01
+💻 Systèmes d'exploitation | Linux, Windows, macOS (architecture, sécurité, forensics) | 03
+🌐 Infra & Réseau | IP/DNS, Addressing, Routing, VLAN, Docker, CI/CD | 02
+⚔️ Sécurité Offensive | CTF, Burp Suite, OWASP, PrivEsc, Kernel, Network exploitation | 04
+📊 GRC, Audit & Intel | MITRE ATT&CK, APT, Social Engineering, OSINT, Log analysis | 05
+☁️ Cloud Security | AWS IAM, VPC, Monitoring, Compliance | 06
+🐚 Language informatique |Python, Bash, HTML/CSS | 07
+🧪 Labs & Projets | Writeups, exercices pratiques | -
+
+
 
 *L'index complet est dans la **sidebar**.*
 
