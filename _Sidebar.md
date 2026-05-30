@@ -54,9 +54,9 @@
 ---
 ### 💻 06. Systèmes d'exploitation
 * 💻 [OS](https://github.com/menardrop-cpu/cybersecurity/wiki/Syst%C3%A8me-d'exploitation)
-* 🐧 [Linux | Architecture, Sécurité & Forensics](Linux-Security)
-* 🪟 [Windows | Architecture, Sécurité & Forensics](Windows-Security)
-* 🍎 [macOS | Architecture, Sécurité & Forensics](https://github.com/menardrop-cpu/cybersecurity/wiki/Apple-Fundamentals)
+* 🐧 [Linux](Linux-Security)
+* 🪟 [Windows](Windows-Security)
+* 🍎 [macOS](https://github.com/menardrop-cpu/cybersecurity/wiki/Apple-Fundamentals)
 
 ---
 ### 🐚 Code informatique 
