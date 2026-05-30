@@ -71,5 +71,3 @@
 ### 🧪 Labs & Projets
 * 🐳 [Writeup Flask Docker](https://github.com/menardrop-cpu/cybersecurity/wiki/Writeup-Flask-Docker)
 
----
-*Jedha Bootcamp | RNCP Niveau 6*
