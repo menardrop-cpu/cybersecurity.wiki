@@ -59,7 +59,7 @@
 * 🍎 [macOS](https://github.com/menardrop-cpu/cybersecurity/wiki/Apple-Fundamentals)
 
 ---
-### 🐚 Code informatique 
+### 🐚 07. Code
 * 🐍 [Python Basic](https://github.com/menardrop-cpu/cybersecurity/wiki/Python-Basic)
 * 📄 [Scripts Python Sécurité](https://github.com/menardrop-cpu/cybersecurity/wiki/Script-Python-pour-la-s%C3%A9curit%C3%A9)
 * 🐚 [Bash](https://github.com/menardrop-cpu/cybersecurity/wiki/Bash)
