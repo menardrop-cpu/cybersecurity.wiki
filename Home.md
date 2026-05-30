@@ -26,7 +26,7 @@ Domaine | Contenu | Catégories
 ⚔️ Sécurité Offensive | CTF, Burp Suite, OWASP, PrivEsc, Kernel, Network exploitation | 04
 📊 GRC, Audit & Intel | MITRE ATT&CK, APT, Social Engineering, OSINT, Log analysis | 05
 ☁️ Cloud Security | AWS IAM, VPC, Monitoring, Compliance | 06
-🐚 Language informatique |Python, Bash, HTML/CSS | 07
+🐚 Code | Python, Bash, HTML/CSS | 07
 🧪 Labs & Projets | Writeups, exercices pratiques | -
 
 
