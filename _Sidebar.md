@@ -1,13 +1,7 @@
-### 🛠️ 01. Fondations & Outils
+### 🛠️ 01. Fondamentaux
 * 🛜 [Bases réseau](Network-Basics)
 * 🔐 [Cryptographie](https://github.com/menardrop-cpu/cybersecurity/wiki/Cryptographie)
-* 🐍 [Python Basic](https://github.com/menardrop-cpu/cybersecurity/wiki/Python-Basic)
-* 📄 [Scripts Python Sécurité](https://github.com/menardrop-cpu/cybersecurity/wiki/Script-Python-pour-la-s%C3%A9curit%C3%A9)
-* 🐚 [Bash](https://github.com/menardrop-cpu/cybersecurity/wiki/Bash)
-* 🐚 [Bash Avancé](https://github.com/menardrop-cpu/cybersecurity/wiki/Bash-avanc%C3%A9)
 * 🔀 [Git & Version Control](https://github.com/menardrop-cpu/cybersecurity/wiki/Version-Control-&-Collaboration)
-* 🔠 [HTML / CSS](https://github.com/menardrop-cpu/cybersecurity/wiki/HTLML-CSS)
-* 💻 [Système d'exploitation](https://github.com/menardrop-cpu/cybersecurity/wiki/Syst%C3%A8me-d'exploitation)
 
 ---
 
@@ -59,9 +53,18 @@
 
 ---
 ### 💻 06. Systèmes d'exploitation
+* 💻 [OS](https://github.com/menardrop-cpu/cybersecurity/wiki/Syst%C3%A8me-d'exploitation)
 * 🐧 [Linux | Architecture, Sécurité & Forensics](Linux-Security)
 * 🪟 [Windows | Architecture, Sécurité & Forensics](Windows-Security)
 * 🍎 [macOS | Architecture, Sécurité & Forensics](https://github.com/menardrop-cpu/cybersecurity/wiki/Apple-Fundamentals)
+
+---
+### 🐚 Code informatique 
+* 🐍 [Python Basic](https://github.com/menardrop-cpu/cybersecurity/wiki/Python-Basic)
+* 📄 [Scripts Python Sécurité](https://github.com/menardrop-cpu/cybersecurity/wiki/Script-Python-pour-la-s%C3%A9curit%C3%A9)
+* 🐚 [Bash](https://github.com/menardrop-cpu/cybersecurity/wiki/Bash)
+* 🐚 [Bash Avancé](https://github.com/menardrop-cpu/cybersecurity/wiki/Bash-avanc%C3%A9)
+* 🔠 [HTML / CSS](https://github.com/menardrop-cpu/cybersecurity/wiki/HTLML-CSS)
 
 ---
 
