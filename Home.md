@@ -15,7 +15,7 @@
 
 ---
 
-## 📂 5 domaines couverts
+## 📂 Directory
 
 
 Domaine | Contenu | Catégories
