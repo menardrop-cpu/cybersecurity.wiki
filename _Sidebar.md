@@ -55,6 +55,13 @@
 ### 💻 06. Systèmes d'exploitation
 * 💻 [OS](https://github.com/menardrop-cpu/cybersecurity/wiki/Syst%C3%A8me-d'exploitation)
 * 🐧 [Linux](Linux-Security)
+* 🏗️ [Linux Foundations](https://github.com/menadrop/cybersecurity/wiki/Linux-Foundations)
+* ⚙️ [Linux Automatisation](https://github.com/menadrop/cybersecurity/wiki/Linux-Automatisation)
+* 🔄 [Linux Processes and Execution](https://github.com/menadrop/cybersecurity/wiki/Linux-Processes-and-Execution)
+* 🔥 [Linux Exposed Services and Firewalls](https://github.com/menadrop/cybersecurity/wiki/Linux-Exposed-Services-and-Firewalls)
+* 🐋 [Linux Container Security](https://github.com/menadrop/cybersecurity/wiki/Linux-Container-Security)
+* 🔐 [Linux Security](https://github.com/menadrop/cybersecurity/wiki/Linux-Security)
+* 🗄️ [Linux Storage](https://github.com/menadrop/cybersecurity/wiki/Linux-Storage)
 * 🪟 [Windows](Windows-Security)
 * 🍏 [macOS](https://github.com/menardrop-cpu/cybersecurity/wiki/Apple-Fundamentals)
 * 🍎 [Apple Security](Apple-Security)
