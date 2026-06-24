@@ -8,7 +8,7 @@
 
 | Page | Description |
 |------|-------------|
-| 🏛️ **[Fondamentaux](https://github.com/menardrop-cpu/cybersecurity/wiki/Fondamentaux-cyber)** | Cryptographie, IAM, DFIR, OWASP — synthèse complète |
+| 🏛️ **[Fondamentaux](https://github.com/menardrop-cpu/cybersecurity/wiki/Fondamentaux-cyber)** | Cryptographie, IAM, DFIR, OWASP — |
 | 📚 **[Cheatsheet Master](https://github.com/menardrop-cpu/cybersecurity/wiki/Cheatsheet-Master)** | Payloads, one-liners, commandes condensées |
 | 🔧 **[Outils](https://github.com/menardrop-cpu/cybersecurity/wiki/Outils)** | Tous les outils expliqués et détaillés |
 | 📓 **[Roadmap](https://github.com/menardrop-cpu/cybersecurity/wiki/Roadmap)** | Journal de progression complet |
