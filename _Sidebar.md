@@ -52,20 +52,44 @@
 * 🛡️ [Monitoring & Compliance](https://github.com/menardrop-cpu/cybersecurity/wiki/AWS-Security-Monitoring)
 
 ---
-### 💻 06. Systèmes d'exploitation
-* 💻 [OS](https://github.com/menardrop-cpu/cybersecurity/wiki/Syst%C3%A8me-d'exploitation)
-* 🐧 [Linux](Linux-Security)
-* 🏗️ [Linux Foundations](https://github.com/menadrop/cybersecurity/wiki/Linux-Foundations)
-* ⚙️ [Linux Automatisation](https://github.com/menadrop/cybersecurity/wiki/Linux-Automatisation)
-* 🔄 [Linux Processes and Execution](https://github.com/menadrop/cybersecurity/wiki/Linux-Processes-and-Execution)
-* 🔥 [Linux Exposed Services and Firewalls](https://github.com/menadrop/cybersecurity/wiki/Linux-Exposed-Services-and-Firewalls)
-* 🐋 [Linux Container Security](https://github.com/menadrop/cybersecurity/wiki/Linux-Container-Security)
-* 🔐 [Linux Security](https://github.com/menadrop/cybersecurity/wiki/Linux-Security)
-* 🗄️ [Linux Storage](https://github.com/menadrop/cybersecurity/wiki/Linux-Storage)
-* 🪟 [Windows](Windows-Security)
-* 🍏 [macOS](https://github.com/menardrop-cpu/cybersecurity/wiki/Apple-Fundamentals)
-* 🍎 [Apple Security](Apple-Security)
-* 🕵 [Gestion des secrets](Apple-secret-log)
+
+💻 06. Systèmes d'exploitation
+
+🌐 Général
+💻 [OS](https://github.com/menardrop-cpu/cybersecurity/wiki/Syst%C3%A8me-d'exploitation)
+
+🐧 Linux
+🐧 [Linux Security (Global)](https://www.google.com/search?q=Linux-Security)
+
+🏗️ [Linux Foundations](https://github.com/menadrop/cybersecurity/wiki/Linux-Foundations)
+
+⚙️ [Linux Automatisation](https://github.com/menadrop/cybersecurity/wiki/Linux-Automatisation)
+
+🔄 [Linux Processes and Execution](https://github.com/menadrop/cybersecurity/wiki/Linux-Processes-and-Execution)
+
+🔥 [Linux Exposed Services and Firewalls](https://github.com/menadrop/cybersecurity/wiki/Linux-Exposed-Services-and-Firewalls)
+
+🐋 [Linux Container Security](https://github.com/menadrop/cybersecurity/wiki/Linux-Container-Security)
+
+🔐 [Linux Security](https://github.com/menadrop/cybersecurity/wiki/Linux-Security)
+
+🗄️ [Linux Storage](https://github.com/menadrop/cybersecurity/wiki/Linux-Storage)
+
+🪟 Windows
+🪟 [Windows (Global)](https://www.google.com/search?q=Windows-Security)
+
+🧠 [Windows Kernel](https://www.google.com/search?q=Windows-Kernel)
+
+🛡️ [Windows Security](https://www.google.com/search?q=Windows-Security)
+
+🛠️ [Windows Security Tools](https://www.google.com/search?q=Windows-Security-Tools)
+
+🍏 Apple & Gestion
+🍏 [macOS](https://github.com/menardrop-cpu/cybersecurity/wiki/Apple-Fundamentals)
+
+🍎 [Apple Security](https://www.google.com/search?q=Apple-Security)
+
+🕵 [Gestion des secrets](https://www.google.com/search?q=Apple-secret-log)
 
 ---
 ### 🐚 07. Code
